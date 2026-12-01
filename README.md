@@ -1,5 +1,6 @@
 # CBSE Class 12 Computer Science (083) — Computer Networks Pre-Board Mastery Lab
 
+**Complete Read-and-Memorize Textbook:** https://chewlord76.github.io/cbse-cs-networking/theory.html  
 **Live Interactive Website:** https://chewlord76.github.io/cbse-cs-networking/  
 **Compact 5-Mark Case Study Simulator:** https://chewlord76.github.io/cbse-cs-networking/case-study-mini.html
 

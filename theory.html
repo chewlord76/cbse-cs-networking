@@ -1,0 +1,557 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Complete Textbook Guide: CBSE Class 12 CS Computer Networks (Sumita Arora Ch 10)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #eff6ff;
+      --success: #15803d;
+      --warning: #b45309;
+      --error: #b91c1c;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --foreground: #e2e8f0;
+        --card: #111827;
+        --card-border: #1e293b;
+        --border: #334155;
+        --muted-foreground: #94a3b8;
+        --primary: #60a5fa;
+        --primary-foreground: #0f172a;
+        --accent: #172554;
+        --success: #4ade80;
+        --warning: #fbbf24;
+        --error: #f87171;
+      }
+    }
+    html { scroll-behavior: smooth; }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    @media print {
+      .no-print { display: none !important; }
+      body { background: #ffffff !important; color: #111827 !important; }
+      section, article { break-inside: avoid-page; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-4xl mx-auto px-5 py-6 space-y-8 leading-relaxed">
+
+    <!-- Top Book Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-3">
+      <div class="flex flex-wrap items-center justify-between gap-3">
+        <div class="flex flex-wrap items-center gap-2 text-xs">
+          <span class="px-2.5 py-0.5 rounded-full font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">CBSE Class 12 CS (083)</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Complete Study Book</span>
+          <span class="px-2.5 py-0.5 rounded-full border border-[var(--border)] text-[var(--muted-foreground)]">Sumita Arora Ch 10 (p. 389–446 + Security)</span>
+        </div>
+        <div class="flex gap-2 no-print text-xs">
+          <a href="./index.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:opacity-80 font-semibold">Interactive Lab</a>
+          <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 font-semibold cursor-pointer">Print / Save PDF</button>
+        </div>
+      </div>
+      <h1 class="text-2xl sm:text-3xl font-bold tracking-tight">Chapter 10: Computer Networks — Complete Read-and-Memorize Textbook</h1>
+      <p class="text-sm text-[var(--muted-foreground)]">
+        Written in plain, proper English from absolute zero so you can read top-to-bottom tonight, genuinely understand every mechanism, and memorize the exact wording CBSE examiners give full marks for.
+      </p>
+    </header>
+
+    <!-- Table of Contents -->
+    <nav class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-5 space-y-3">
+      <h2 class="text-base font-bold uppercase tracking-wide text-[var(--primary)]">Table of Contents (Read in Order)</h2>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5 text-sm">
+        <a href="#s1" class="hover:underline text-[var(--foreground)]"><b>1.</b> What Is a Computer Network &amp; Its Components</a>
+        <a href="#s2" class="hover:underline text-[var(--foreground)]"><b>2.</b> Types of Networks (PAN, LAN, MAN, WAN &amp; P2P vs Client-Server)</a>
+        <a href="#s3" class="hover:underline text-[var(--foreground)]"><b>3.</b> Evolution of Networking (ARPANET, NSFnet, Internet)</a>
+        <a href="#s4" class="hover:underline text-[var(--foreground)]"><b>4.</b> Switching Techniques (Circuit, Message, Packet)</a>
+        <a href="#s5" class="hover:underline text-[var(--foreground)]"><b>5.</b> Data Communication Terminologies &amp; Unit Traps</a>
+        <a href="#s6" class="hover:underline text-[var(--foreground)]"><b>6.</b> Transmission Media (Wired Cables &amp; Wireless Waves)</a>
+        <a href="#s7" class="hover:underline text-[var(--foreground)]"><b>7.</b> Network Topologies (Star, Bus, Ring, Tree, Mesh)</a>
+        <a href="#s8" class="hover:underline text-[var(--foreground)]"><b>8.</b> Network Devices (Modem, NIC/MAC, Hub, Switch, Repeater, Bridge, Router, Gateway)</a>
+        <a href="#s9" class="hover:underline text-[var(--foreground)]"><b>9.</b> How to Solve 5-Mark Campus Case Studies (With Full Written Answers)</a>
+        <a href="#s10" class="hover:underline text-[var(--foreground)]"><b>10.</b> Network Protocols (HTTP/S, FTP, TCP/IP, SLIP/PPP, Email, Telnet, VoIP)</a>
+        <a href="#s11" class="hover:underline text-[var(--foreground)]"><b>11.</b> Wireless &amp; Mobile Computing (GSM, CDMA, WLL, GPRS, 1G–5G, WiMax)</a>
+        <a href="#s12" class="hover:underline text-[var(--foreground)]"><b>12.</b> Internetworking &amp; Web Services (WWW, URL, DNS, Hosting, HTML/XML, Scripting)</a>
+        <a href="#s13" class="hover:underline text-[var(--foreground)]"><b>13.</b> Network Security, Malware, Cookies &amp; Cyber Law</a>
+        <a href="#s14" class="hover:underline text-[var(--foreground)]"><b>14.</b> Master Appendix: All 26 Full Forms &amp; Book Typo Warnings</a>
+      </div>
+    </nav>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 1 -->
+    <!-- =================================================================== -->
+    <section id="s1" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">1. What Is a Computer Network &amp; Its Components</h2>
+      <p>
+        Imagine your home has a laptop, a smartphone, a printer, and a smart TV. When each sits alone, you have to copy files onto a USB drive and walk over to print them. The moment you connect those devices together—using cables or Wi-Fi—so they can talk to each other and share resources, you have built a <b>Computer Network</b>.
+      </p>
+      <div class="p-4 rounded-xl border-l-4 border-[var(--primary)] bg-[var(--accent)] text-sm">
+        <b>Exam Definition to Memorize:</b> A <b>Computer Network</b> is a collection of interconnected <b>autonomous</b> computing devices so as to exchange information or share hardware and software resources.
+        <br><span class="text-[var(--muted-foreground)]">("Autonomous" simply means no computer on the network can forcibly start, stop, or control another computer against its will.)</span>
+      </div>
+
+      <h3 class="text-base font-bold pt-2">Why Do We Use Networks? (Advantages vs Disadvantages)</h3>
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-sm">
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="font-bold text-[var(--success)]">Advantages</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>Resource Sharing:</b> One printer or scanner can be shared by 30 computers instead of buying 30 separate printers.</li>
+            <li><b>Storage &amp; Software Sharing:</b> Files and licensed software live centrally on one server rather than being duplicated on every machine.</li>
+            <li><b>Cost Reduction &amp; Faster Communication:</b> Cuts hardware/licensing cost and makes internal messaging/email instant.</li>
+          </ul>
+        </div>
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+          <div class="font-bold text-[var(--error)]">Disadvantages</div>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><b>High Complexity &amp; Setup Cost:</b> Large networks require cabling, switches, and specialist staff to maintain.</li>
+            <li><b>Central Server Dependency:</b> If files are stored on one central server and that server crashes, nobody can work.</li>
+            <li><b>Security Risks:</b> Connecting to external networks (WAN/Internet) exposes machines to hackers and viruses.</li>
+          </ul>
+        </div>
+      </div>
+
+      <h3 class="text-base font-bold pt-2">The 7 Major Components of a Computer Network</h3>
+      <p>Joining two computers with a single wire is not enough for a full network. Every real network consists of seven parts:</p>
+      <ol class="list-decimal pl-6 space-y-1.5 text-sm">
+        <li><b>Hosts / Nodes (Workstations):</b> Any computing device (PC, laptop, smartphone) attached to a network to use or share its resources.</li>
+        <li><b>Server:</b> A powerful computer dedicated to making networking tasks happen—such as storing shared files (<i>File Server</i>), handling print jobs (<i>Printer Server</i>), or sharing a modem (<i>Modem Server</i>).</li>
+        <li><b>Client:</b> A host computer that requests services or data from a server (for example, your web browser is a client).</li>
+        <li><b>Network Hardware:</b> Specialized equipment such as the <b>NIC</b> (Network Interface Card), Hub, Switch, and Router.</li>
+        <li><b>Communication Channel (Medium):</b> The path through which data travels—either <b>wired/guided</b> (twisted pair, coaxial, fiber optic) or <b>wireless/unguided</b> (radio waves, microwaves, satellites, infrared, laser).</li>
+        <li><b>Software:</b> Network Operating System (NOS) and <b>Protocols</b> (the pre-decided rules every machine follows to communicate).</li>
+        <li><b>Network Services:</b> Applications running on the network such as <b>DNS</b> (Domain Name System), file sharing, and <b>VoIP</b>.</li>
+      </ol>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 2 -->
+    <!-- =================================================================== -->
+    <section id="s2" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">2. Types of Networks (By Size &amp; By Role)</h2>
+      <p>
+        CBSE classifies computer networks in two ways: first, by <b>how large an area they cover</b> (Geographical Spread), and second, by <b>who is in charge</b> (Component Roles).
+      </p>
+
+      <h3 class="text-base font-bold pt-1">A. Classification by Geographical Spread (PAN, LAN, MAN, WAN)</h3>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>PAN (Personal Area Network):</b> Covers the immediate personal space of one individual—typically within a range of <b>10 meters</b>. For example, connecting your laptop, smartphone, and portable wireless printer via Bluetooth or Wi-Fi hotspot.</li>
+        <li><b>LAN (Local Area Network):</b> Confined to a small localized area such as a single office, school building, or factory campus (traditionally up to <b>1 km</b>). One computer usually acts as a <i>file server</i>, and workstations connect via NICs and Ethernet cables or Wi-Fi. It is inexpensive, fast, and usually forms a single network.</li>
+        <li><b>MAN (Metropolitan Area Network):</b> Covers an entire city or metropolitan area (for example, a city's Cable TV network). <i>Note: Sumita Arora p. 392 has a printing typo writing "(iv) PAN (Metropolitan Area Network)"—always write <b>MAN</b>!</i></li>
+        <li><b>WAN (Wide Area Network):</b> Spread across different cities, countries, or continents. A WAN often links multiple distant LANs together using public telephone lines, <i>leased lines</i> (permanent dedicated point-to-point telecom links), or satellites. The <b>Internet</b> is the largest WAN in existence. <i>(Important trap: The Web / WWW is only a part of the Internet, not the entire Internet!)</i></li>
+      </ul>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)]">
+              <th class="px-3 py-2 font-bold">Basis</th>
+              <th class="px-3 py-2 font-bold">LAN (Local Area Network)</th>
+              <th class="px-3 py-2 font-bold">WAN (Wide Area Network)</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="px-3 py-2 font-semibold">Area Covered</td><td class="px-3 py-2">Small localized area (room, building, campus up to 1 km)</td><td class="px-3 py-2">Very large geographical area (cities, countries, continents)</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Setup Cost</td><td class="px-3 py-2">Low cost to set up and maintain</td><td class="px-3 py-2">High cost (requires leased lines, routers, satellites)</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Structure</td><td class="px-3 py-2">Usually a single owned network</td><td class="px-3 py-2">A network of many interconnected networks (e.g., Internet)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-base font-bold pt-2">B. Classification by Component Roles (Peer-to-Peer vs Client-Server)</h3>
+      <p>
+        In a small 5-computer shop, nobody wants to spend extra money buying a dedicated server machine. Instead, every computer acts as both a worker and a sharer. That is a <b>Peer-to-Peer (P2P)</b> network, where every node has equal standing ("peer") and doubles up as a <b>non-dedicated server</b> (acceptable limit: up to about <b>10 computers</b>). Because one computer is working as both user workstation and server, it is slower and lacks central security.
+      </p>
+      <p>
+        By contrast, bigger offices and schools use a <b>Client-Server (Master-Slave)</b> network. One powerful machine is reserved solely as a <b>dedicated server</b> (it never doubles up as someone's regular workstation). All security, user permissions, and backups are managed centrally on that server.
+      </p>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)]">
+              <th class="px-3 py-2 font-bold">Feature</th>
+              <th class="px-3 py-2 font-bold">Client-Server Network</th>
+              <th class="px-3 py-2 font-bold">Peer-to-Peer (P2P) Network</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="px-3 py-2 font-semibold">Security &amp; Management</td><td class="px-3 py-2">Centralized control by the server and a dedicated admin team</td><td class="px-3 py-2">No central control over security; anyone can set up</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Dependency</td><td class="px-3 py-2">Clients depend on the server for data and resources</td><td class="px-3 py-2">Clients are independent of any central server</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Performance</td><td class="px-3 py-2">Server can be upgraded easily to handle high demand</td><td class="px-3 py-2">If any machine is slow, it slows down peers fetching from it</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Backups</td><td class="px-3 py-2">All data is backed up centrally on the main server</td><td class="px-3 py-2">Every computer must be backed up individually</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 3 -->
+    <!-- =================================================================== -->
+    <section id="s3" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">3. Evolution of Networking (ARPANET, NSFnet &amp; The Internet)</h2>
+      <p>
+        Modern networking grew in three clear historical stages that CBSE loves asking as 1-mark or 2-mark timeline questions:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>1969 — ARPANET (Advanced Research Projects Agency NETwork):</b> Sponsored by the U.S. Department of Defense to link defense computers with major universities so scientists and engineers could share research and messages. It started with a handful of computers, expanded rapidly, and was eventually shut down in <b>1990</b>.</li>
+        <li><b>Mid-1980s — NSFnet (National Science Foundation Network):</b> Created by the U.S. National Science Foundation as a high-capacity network strictly for <b>academic and engineering research</b> (private commercial business was forbidden on it). Government funding ended in <b>1995</b>.</li>
+        <li><b>1990s — The Internet:</b> Private companies built their own networks, and linking ("<i>inter-networking</i>") ARPANET, NSFnet, and private networks together gave birth to the <b>Internet</b>—a global worldwide network of computer networks governed by the common protocol suite <b>TCP/IP</b>.</li>
+      </ul>
+
+      <h3 class="text-base font-bold pt-1">How Does the Internet Actually Work?</h3>
+      <p>
+        Individual computers do not plug straight into the global core. Instead, smaller local networks connect through <b>Gateways</b> (devices that connect dissimilar networks) onto a high-speed central spine called the <b>Backbone Network</b>. When you send a file over the Internet:
+      </p>
+      <ol class="list-decimal pl-6 space-y-1 text-sm">
+        <li>The <b>TCP</b> (Transmission Control Protocol) part breaks the file into tiny numbered pieces called <b>Packets</b> (Packet 1, Packet 2, Packet 3...).</li>
+        <li>The <b>IP</b> (Internet Protocol) part stamps the destination computer's address on each packet and routes it across the network.</li>
+        <li>Packets may travel different paths and arrive out of order (e.g., Packet 10 before Packet 1). If any packet is lost or corrupted, TCP asks for it again.</li>
+        <li>At the destination, TCP puts the packets back in numbered order to rebuild the exact original file.</li>
+      </ol>
+      <p class="text-sm text-[var(--muted-foreground)]">
+        <b>Bonus Book Term — InterSpace:</b> A client/server software program that allows multiple users to communicate online with real-time audio, video, and text chat inside dynamic 3D virtual environments (often described as a vision of the future applications environment on top of the Internet).
+      </p>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 4 -->
+    <!-- =================================================================== -->
+    <section id="s4" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">4. Switching Techniques (Circuit, Message &amp; Packet Switching)</h2>
+      <p>
+        When computer A sends data to computer B across a large network with many intermediate hubs, how does the network pass that data along? There are three classic switching methods:
+      </p>
+      <div class="space-y-3 text-sm">
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-bold text-base">1. Circuit Switching (Dedicated Physical Path)</div>
+          <p>Before a single bit of data is sent, the network searches for and locks down a <b>complete end-to-end physical connection</b> between sender and receiver—just like an old landline telephone call reserves a continuous copper wire path between two phones. Once locked, all data flows along that same path with constant speed, and nobody else can use that line until the call disconnects. <i>Weakness:</i> Bandwidth is wasted whenever there is silence or no data being sent.</p>
+        </div>
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-bold text-base">2. Message Switching (Store-and-Forward on Disk)</div>
+          <p>No physical path is reserved beforehand. The sender transmits the <b>entire message</b> (with <b>no limit on block size</b>) to the first switching office, which stores the whole message in its buffer on <b>hard disk</b>. Once an outgoing link becomes free, it forwards the whole message to the next switching office, continuing hop by hop until it reaches the receiver. Because it stores everything first and forwards later, it is called <b>Store and Forward</b>. <i>Weakness:</i> Reading/writing big messages on disk makes it slow.</p>
+        </div>
+        <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-1">
+          <div class="font-bold text-base">3. Packet Switching (Fixed-Size Packets in RAM — Used by the Internet!)</div>
+          <p>To solve message switching's slowness, Packet Switching places a <b>tight upper limit on block size</b>, breaking data into small fixed-size <b>Packets</b>. Crucially, intermediate nodes store these packets in fast <b>Main Memory (RAM)</b> rather than slow hard disks, dramatically cutting access time and increasing network throughput. Each packet is routed independently across free links and reassembled at the destination.</p>
+        </div>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)]">
+              <th class="px-3 py-2 font-bold">Comparison</th>
+              <th class="px-3 py-2 font-bold">Circuit Switching</th>
+              <th class="px-3 py-2 font-bold">Message Switching</th>
+              <th class="px-3 py-2 font-bold">Packet Switching</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="px-3 py-2 font-semibold">Dedicated Path?</td><td class="px-3 py-2">Yes, set up before sending</td><td class="px-3 py-2">No (hop by hop)</td><td class="px-3 py-2">No (packets take dynamic routes)</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Size Limit?</td><td class="px-3 py-2">Continuous stream</td><td class="px-3 py-2">No limit on block size</td><td class="px-3 py-2">Fixed tight upper limit per packet</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Stored Where?</td><td class="px-3 py-2">Not stored at switches</td><td class="px-3 py-2">Stored on <b>Hard Disk</b></td><td class="px-3 py-2">Stored in <b>Main Memory (RAM)</b></td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Classic Example</td><td class="px-3 py-2">Landline PSTN voice call</td><td class="px-3 py-2">Old telegraph/email relays</td><td class="px-3 py-2">The Internet / Web</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 5 -->
+    <!-- =================================================================== -->
+    <section id="s5" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">5. Data Communication Terminologies &amp; Unit Traps</h2>
+      <p>
+        In every CBSE paper, 1–2 tricky MCQs hide inside speed units and definitions. Read these four definitions carefully:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>Data Channel:</b> The physical or wireless medium used to carry information from one point to another.</li>
+        <li><b>Baud:</b> The unit of measurement for the information-carrying capacity (number of signal/symbol changes per second) of a channel. (Sumita Arora notes it is treated synonymously with bps in basic courses, though technically 1 baud = 1 signal change/sec.)</li>
+        <li><b>Bits Per Second (bps) vs Bytes Per Second (Bps) — CASE SENSITIVE TRAP!</b><br>
+          A <b>lowercase b</b> always stands for <b>bits</b>, while a <b>capital B</b> stands for <b>Bytes</b> (1 Byte = 8 bits).<br>
+          <span class="mono font-semibold">kbps</span> = thousand <i>bits</i>/sec &nbsp;|&nbsp; <span class="mono font-semibold">Kbps</span> = thousand <i>Bytes</i>/sec.<br>
+          <span class="mono font-semibold">mbps</span> = million <i>bits</i>/sec &nbsp;|&nbsp; <span class="mono font-semibold">Mbps</span> = million <i>Bytes</i>/sec (8&times; faster!).
+        </li>
+        <li><b>Bandwidth:</b> Technically, the difference between the highest and lowest frequencies of a transmission channel (measured in <b>Hertz (Hz)</b>, kHz, MHz, GHz, THz—for example, human voice uses ~3 kHz while analog TV uses ~6 MHz). In digital networks, bandwidth is expressed as data speed in <b>bps</b>. Channels with high bandwidth are called <b>Broadband</b>; low-bandwidth channels are called <b>Narrowband</b>.</li>
+      </ul>
+
+      <div class="p-4 rounded-xl border-l-4 border-[var(--warning)] bg-[var(--background)] text-sm">
+        <b>The 1000 vs 1024 Exam Trap (Book p. 400):</b>
+        When measuring <b>data transfer rates</b>, prefixes like kilo (k), mega (M), giga (G), and tera (T) always mean powers of <b>1000</b>. Thus, <b>64 kbps = 64,000 bits per second</b>.
+        By contrast, when measuring <b>computer memory/storage</b>, they mean powers of <b>1024</b> (<b>1 KB = 1024 Bytes</b>, 1 MB = 1024 KB, 1 GB = 1024 MB, 1 TB = 1024 GB).
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 6 -->
+    <!-- =================================================================== -->
+    <section id="s6" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">6. Transmission Media (Wired Cables &amp; Wireless Waves)</h2>
+      <p>
+        A communication channel is divided into two families: <b>Guided Media</b> (physical cables guiding the signal) and <b>Unguided Media</b> (waves traveling freely through air, water, or vacuum).
+      </p>
+
+      <h3 class="text-base font-bold pt-1">A. Guided Media (Wired Cables)</h3>
+      <div class="space-y-3 text-sm">
+        <p>
+          <b>1. Twisted Pair Cable:</b> Two insulated copper wires twisted around each other in a double helix. Why twist them? Because electricity flowing down one wire leaks electromagnetic signals into the neighboring wire—a form of signal corruption called <b>Crosstalk</b>. Twisting the pair cancels out both internal crosstalk and external interference. It is cheap, flexible, and easy to install, but suffers high attenuation (weakening), forcing repeaters past <b>100 meters</b> in Fast Ethernet.
+          <br>&bull; <b>UTP (Unshielded Twisted Pair):</b> Comes in 8 categories from <b>CAT1</b> (voice only) up to <b>CAT5</b> (1000 Mbps), <b>CAT6/7</b> (10 Gbps), and <b>CAT8</b> (40 Gbps). Max segment length = <b>100 m</b>. Cheapest, easiest, most common in schools/offices.
+          <br>&bull; <b>STP (Shielded Twisted Pair):</b> Wraps each wire pair in metallic foil/shield for better noise protection. Max segment = <b>100 m</b>, heavier, costlier, and requires proper grounding at both ends.
+        </p>
+        <p>
+          <b>2. Coaxial Cable:</b> Built with a solid central copper conductor, wrapped in plastic insulation, surrounded by a braided wire-mesh shield (ground), and covered in an outer jacket. It offers much higher bandwidth than twisted pair (up to 400 Mbps in broadband CATV, carrying 10,000 simultaneous voice calls), though it is costlier and incompatible with twisted pair. Two classic types:
+          <br>&bull; <b>Thinnet Coaxial:</b> Thinner and easier to install; maximum segment length = <b>185 meters</b> (10 Mbps).
+          <br>&bull; <b>Thicknet Coaxial:</b> Thicker, harder to bend/install, lower noise; maximum segment length = <b>500 meters</b> (10 Mbps).
+        </p>
+        <p>
+          <b>3. Optical Fiber Cable:</b> Instead of electricity on copper, optical fibers carry <b>pulses of light</b> (from LEDs at 20–150 Mbps or Laser Diodes for higher speeds) through ultra-thin strands of glass. It consists of three layers: the central glass <b>Core</b> (where light travels), the surrounding <b>Cladding</b> (which reflects escaping light back into the core), and the outer <b>Protective Sheath/Coating</b>.
+          <br>&bull; <i>Why CBSE loves Optical Fiber:</i> Because data travels as light, it is <b>100% immune to electrical and magnetic interference (EMI)</b>, suitable for harsh factories, ultra-secure (virtually impossible to tap without cutting the glass), and supports gigantic speeds.
+          <br>&bull; <i>Disadvantages:</i> Most expensive cable, fragile, hard to install, and difficult to solder/join two fibers.
+          <br>&bull; <i>Two Types:</i> <b>Single-node</b> (segment up to <b>2 km</b>, <b>100 Mbps</b>) and <b>Multi-node</b> (segment up to <b>100 km</b>, <b>2 Gbps</b>). Repeaters are only needed every 10+ km.
+        </p>
+      </div>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)]">
+              <th class="px-3 py-2">Cable</th>
+              <th class="px-3 py-2">Subtype</th>
+              <th class="px-3 py-2">Max Segment</th>
+              <th class="px-3 py-2">Cost &amp; Install</th>
+              <th class="px-3 py-2">Noise / Interference</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="px-3 py-1.5 font-semibold">Twisted Pair</td><td class="px-3 py-1.5">UTP</td><td class="px-3 py-1.5 mono font-bold">100 m</td><td class="px-3 py-1.5">Cheapest / Easy</td><td class="px-3 py-1.5">High</td></tr>
+            <tr><td class="px-3 py-1.5 font-semibold">Twisted Pair</td><td class="px-3 py-1.5">STP</td><td class="px-3 py-1.5 mono font-bold">100 m</td><td class="px-3 py-1.5">Moderate / Moderate</td><td class="px-3 py-1.5">Moderate</td></tr>
+            <tr><td class="px-3 py-1.5 font-semibold">Coaxial</td><td class="px-3 py-1.5">Thinnet</td><td class="px-3 py-1.5 mono font-bold">185 m</td><td class="px-3 py-1.5">Cheap / Easy</td><td class="px-3 py-1.5">Moderate</td></tr>
+            <tr><td class="px-3 py-1.5 font-semibold">Coaxial</td><td class="px-3 py-1.5">Thicknet</td><td class="px-3 py-1.5 mono font-bold">500 m</td><td class="px-3 py-1.5">Moderate / Hard</td><td class="px-3 py-1.5">Low</td></tr>
+            <tr><td class="px-3 py-1.5 font-semibold">Optical Fiber</td><td class="px-3 py-1.5">Single / Multi</td><td class="px-3 py-1.5 mono font-bold">2 km / 100 km</td><td class="px-3 py-1.5">Expensive / Very Hard</td><td class="px-3 py-1.5"><b>None (0 EMI)</b></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3 class="text-base font-bold pt-2">B. Unguided Media (Wireless Communication)</h3>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>Terrestrial Microwave:</b> Uses high parabolic dish antennas mounted on tall towers to beam signals in a straight <b>line-of-sight</b> path through the atmosphere. A 100 m tower reaches ~100 km (repeaters needed roughly every <b>30 miles</b> due to Earth's curvature). Cheaper than digging trenches across mountains/oceans, <i>but</i> directional only, insecure, and weakened by rain, storms, and multipath fading.</li>
+        <li><b>Radio Waves:</b> Uses continuous sine waves radiated by antennas in <b>all directions (omnidirectional)</b> up to ~10 miles. Key CBSE superpower: <b>Radio waves penetrate solid walls and buildings and provide mobility</b> (used by taxis, couriers, mobile devices, and hilly terrains). Disadvantage: insecure and weather-sensitive.</li>
+        <li><b>Satellite Microwave:</b> High-frequency signals (&gt;3 GHz) beamed from an Earth dish to a geostationary satellite orbiting ~22,300 miles above Earth, where onboard <b>transponders</b> amplify and bounce them back down to the other side of the globe. Best for intercontinental links, oceans, sparsely populated zones, and disaster backup; very expensive, suffers atmospheric loss above 30 GHz.</li>
+        <li><b>Infrared (IR):</b> Uses infrared light (TV remotes, wireless mice, PDAs). Needs <b>no government license</b>, is secure because it bounces inside a room, and <b>CANNOT penetrate solid walls</b>.</li>
+        <li><b>Laser:</b> Direct <b>line-of-sight unidirectional</b> beam between two buildings—much faster than microwave, but <b>adversely affected by bad weather</b> (fog/rain).</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 7 -->
+    <!-- =================================================================== -->
+    <section id="s7" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">7. Network Topologies (The Physical Wiring Pattern)</h2>
+      <p>
+        <b>Topology</b> is the pattern of interconnection of nodes in a network. When choosing a topology, a network engineer considers <b>cost</b>, <b>flexibility</b> (ease of moving/adding nodes), <b>reliability</b> (fault tolerance), <b>cruciality of work</b>, <b>cable length</b>, <b>future growth</b>, and <b>terrain/media</b>.
+      </p>
+      <div class="space-y-3 text-sm">
+        <p><b>1. Star Topology:</b> Every computer connects directly by its own cable to a central hub or switch. <i>Advantages:</i> Very easy fault diagnosis and isolation (if one cable breaks, only that one PC drops off), easy to service, simple access protocols, easy to expand by daisy-chaining another switch/concentrator. <i>Disadvantages:</i> Uses a lot of cable, and suffers <b>central node dependency</b> (if the central switch dies, the whole network stops). Most common in schools with UTP cables.</p>
+        <p><b>2. Bus (Linear) Topology:</b> All nodes tap into one single shared backbone cable (traditionally coaxial), with a <b>Terminator</b> at each end to absorb signals so they don't bounce back. <i>Advantages:</i> Uses the <b>shortest cable length</b> and is the <b>least expensive</b> way to wire a network; easy to extend with a repeater. <i>Disadvantages:</i> Hard to diagnose or isolate faults; if the main backbone breaks, the network fails; nodes need intelligence to decide who talks.</p>
+        <p><b>3. Ring (Circular) Topology:</b> Each node connects to exactly <b>two neighboring nodes</b>, forming a closed loop where data travels in one direction (often passing a token) and is repeated at every node. <i>Advantages:</i> Short cable, no wiring closet needed, great for unidirectional optical fibers. <i>Disadvantages:</i> <b>If any single node fails, the entire ring fails</b>; hard fault diagnosis and reconfiguration.</p>
+        <p><b>4. Tree Topology (Hybrid):</b> A hierarchical inverted tree combining Bus and Star—a main bus backbone branches out into Star-wired hubs/departments, with terminators at ends. Best for hierarchical flow of data and control; if the backbone line breaks, that whole segment goes down.</p>
+        <p><b>5. Mesh &amp; Fully Connected Topology:</b> In a <b>Mesh</b>, nodes connect to multiple neighbors to provide alternate backup routes—robust, private, and easy to diagnose, though bulk wiring is costly. In a <b>Fully Connected</b> network of <i>n</i> nodes, every node has a direct link to every other node, requiring <span class="mono font-bold">n(n &minus; 1) / 2</span> links (e.g., 5 nodes = 10 cables). It is the <b>most expensive</b> topology and is reserved for <b>military / critical networks</b> that must never fail.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 8 -->
+    <!-- =================================================================== -->
+    <section id="s8" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">8. Network Devices &amp; Addressing (IP vs MAC)</h2>
+      <p>
+        Every device in a network has one specific job. Never mix them up in 1-mark MCQs or 5-mark case studies:
+      </p>
+      <ul class="list-disc pl-6 space-y-2.5 text-sm">
+        <li><b>Modem (Modulator–Demodulator):</b> Connects a computer to send/receive data over ordinary analog telephone lines. At the sender, it <i>modulates</i> digital data into analog waves (using AM, FM, or PM); at the receiver, it <i>demodulates</i> analog back to digital. Exists as <i>Internal</i> (inside PC) or <i>External</i>.</li>
+        <li><b>RJ-45 (Registered Jack-45):</b> A standard <b>8-wire</b> plastic plug used to connect Ethernet cables to computers and switches. (Unlike the narrower 4-wire <b>RJ-11</b> telephone plug.)</li>
+        <li><b>NIC (Network Interface Card) &amp; Ethernet Card:</b> Also called <b>NIU</b> (Network Interface Unit) or <b>TAP</b> (Terminal Access Point). Without a NIC, a PC stays standalone and cannot join a network. An <i>Ethernet Card</i> is a NIC specific to Ethernet, supporting <b>RJ-45</b> (twisted pair), <b>BNC</b> (Bayone-Neill-Concelman, for thin coaxial), and <b>AUI</b> (15-pin Attachment Unit Interface).</li>
+        <li><b>MAC Address vs IP Address (Critical 2-Mark Difference!):</b>
+          Every NIC card has a permanent, unique <b>physical address</b> burned into its hardware by the manufacturer called its <b>MAC Address (Media Access Control)</b>. It is <b>6 bytes (48 bits)</b> written as six colon-separated hexadecimal pairs, such as <span class="mono font-bold">10:B5:03:63:2E:FC</span>—the first 3 bytes are the <i>Manufacturer-ID</i> (assigned by IEEE) and the last 3 bytes are the <i>Card-Number</i>.
+          By contrast, an <b>IP Address</b> (e.g., 32-bit IPv4 like <span class="mono font-bold">192.168.1.10</span> or 128-bit IPv6) is a <b>logical address</b> assigned by the network/ISP to locate a device across networks and the Internet; it changes whenever you move to a different network.</li>
+        <li><b>Hub ("Dumb Postman") vs Switch ("Smart Postman"):</b>
+          A <b>Hub</b> connects multiple computers in a LAN, acting like a multiport repeater. Because it does not check destination addresses, it <b>broadcasts</b> every incoming message out of <i>all</i> ports (wasting bandwidth, causing collisions), works in <b>half-duplex</b> (send OR receive at one time), and <b>shares bandwidth</b> among all connected ports. (<i>Active hubs</i> amplify signals; <i>Passive hubs</i> pass them unchanged.)
+          <br>A <b>Switch</b> is an intelligent hub that segments a LAN into smaller subnets. It reads the destination <b>MAC address</b> and sends the packet <b>only to the intended recipient port</b>, works in <b>full-duplex</b> (send AND receive simultaneously), and gives each link <b>dedicated unshared bandwidth</b>.</li>
+        <li><b>Repeater:</b> Over long cables, electrical signals lose strength (<i>attenuation</i>). A <b>Repeater</b> amplifies/regenerates the weakened signal so it travels cleanly further. Required whenever a wired Fast Ethernet/UTP cable exceeds <b>100 meters</b>. (An <i>Amplifier</i> boosts signal plus noise; a <i>Signal Repeater</i> collects the inbound packet and retransmits it fresh.)</li>
+        <li><b>Bridge vs Router vs Gateway (Master These Three!):</b>
+          <br>&bull; <b>Bridge:</b> Connects two LAN segments that follow the <b>same protocol</b>; uses <b>physical (MAC) addresses</b> so local traffic doesn't needlessly cross to the other side.
+          <br>&bull; <b>Router:</b> Connects different networks and can handle <b>different protocols</b>. Uses <b>logical (IP) addresses</b> and a <b>routing table</b> to pick the fastest or alternate path across networks (including connecting a campus LAN to the Internet/WAN).
+          <br>&bull; <b>Gateway:</b> Connects two <b>completely dissimilar networks</b> with different architectures/protocols (e.g., an enterprise private LAN to an external network). In companies, the gateway node often doubles as a <b>Proxy Server</b> and <b>Firewall</b>.</li>
+        <li><b>Wi-Fi Card:</b> An internal (PCI-Express) or external (USB / PCMCIA) wireless LAN adapter with a built-in radio and antenna so a desktop or laptop can join a Wi-Fi network without wired cables.</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 9 -->
+    <!-- =================================================================== -->
+    <section id="s9" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">9. How to Crack ANY 5-Mark Building Case Study (Step-by-Step)</h2>
+      <p>
+        Every CBSE paper gives you a campus with 4 or 5 buildings, a table of distances between buildings, and a table of how many computers each building has. Then it asks 4 or 5 standard questions. Apply these five mechanical rules and you will score <b>5 out of 5 every single time</b>:
+      </p>
+      <ol class="list-decimal pl-6 space-y-2 text-sm">
+        <li><b>Rule 1 — Where to Place the Server?</b> Always pick the building with the <b>maximum number of computers</b>. Write this exact justification: <i>"As per the 80:20 rule, 80% of network traffic should stay local inside the same segment and at most 20% should cross the backbone. Placing the server in [Building] (which has the most computers) minimizes network traffic."</i></li>
+        <li><b>Rule 2 — How to Draw the Cable Layout?</b> You have two valid choices: either draw the <b>Shortest Cable Layout (Minimum Spanning Tree)</b> by picking the smallest distances that connect all buildings without forming a loop, OR draw a <b>Star Topology</b> connecting every building directly to the Server building. Always draw the diagram clearly with meter distances labeled!</li>
+        <li><b>Rule 3 — Where to Place Switch / Hub?</b> Place a <b>Switch (or Hub)</b> inside <b>every building</b> that has computers, because a switch is needed to interconnect all computers within that building into a local LAN. (If a building only has 1 computer, no switch is needed there.)</li>
+        <li><b>Rule 4 — Where to Place a Repeater?</b> Look ONLY at the cables you actually drew in Rule 2. If any drawn link has a distance <b>greater than 100 meters</b>, place a <b>Repeater</b> on that link to regenerate the weakened signal. If every cable you drew is <b>100 meters or less</b>, write clearly: <i>"No repeater is needed because all cable distances in the layout are under 100 meters."</i></li>
+        <li><b>Rule 5 — Cable Type &amp; Remote City Link:</b> Inside a campus, recommend <b>Optical Fiber</b> if they ask for <i>high speed / long distance / noise immunity</i>, or <b>Ethernet / Twisted Pair (UTP Cat5/Cat6)</b> if they ask for the <i>most economical</i> wired link (&le;100m). To connect the campus to a Head Office in another city or country, the network type is <b>WAN</b>, the device is a <b>Router</b> (or Modem/Gateway), and the wireless link is <b>Satellite</b> (or Radio waves across hilly terrain).</li>
+      </ol>
+
+      <h3 class="text-base font-bold pt-2">Worked Book Example: Lantaastic Corporation (Sumita Arora p. 421)</h3>
+      <div class="p-4 rounded-xl border border-[var(--border)] bg-[var(--background)] text-sm space-y-2">
+        <p><b>Given Computers:</b> Pro (55), <b>Greycell (185)</b>, Wizard (60), Robo (55), Master (70).<br>
+        <b>Key Distances:</b> Pro–Greycell = 50m, Greycell–Wizard = 30m, Wizard–Robo = 30m, Wizard–Master = 35m, Robo–Master = 40m, Greycell–Robo = 45m, Greycell–Master = 65m, Pro–Robo = 120m.</p>
+        <p><b>(a) Cable Layout:</b> Either connect via <b>Star from Greycell</b> (50 + 30 + 45 + 65 = 190m), OR use the <b>Shortest Spanning Tree</b>: Pro–Greycell (50m) + Greycell–Wizard (30m) + Wizard–Robo (30m) + Wizard–Master (35m) = <b>145m</b> <i>(Book Layout 2 used Robo–Master 40m instead of Wizard–Robo 30m for 155m)</i>.</p>
+        <p><b>(b) Server Placement:</b> <b>Greycell building</b>, because it holds the maximum number of computers (185), satisfying the 80:20 rule.</p>
+        <p><b>(c) Repeater Placement:</b> <b>Not required</b> in either layout because every active cable segment is &le;65m (well below 100m).</p>
+        <p><b>(d) Device to Minimize Traffic Without Broadcasting:</b> <b>Bridge (or Switch)</b>, because unlike a hub it does not broadcast packets; it inspects the destination MAC address and forwards only to the target segment.</p>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 10 -->
+    <!-- =================================================================== -->
+    <section id="s10" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">10. Network Protocols (The Rules of Communication)</h2>
+      <p>
+        Think of a <b>Protocol</b> as traffic rules on a road—a formal description of message formats and rules that two or more machines must follow to exchange data without chaos. Memorize every protocol below:
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>HTTP (HyperText Transfer Protocol) &amp; HTTPS:</b> HTTP is the stateless application-level protocol of the World Wide Web that transfers web pages (text, images, audio, video) using URLs/URIs and MIME formatting over Port <b>80</b> in plain text. <b>HTTPS (HTTP Secure)</b> wraps HTTP in <b>SSL/TLS encryption</b> and uses <b>Digital Certificates</b> over Port <b>443</b>—always pick HTTPS for banking, logins, or e-commerce!</li>
+        <li><b>FTP (File Transfer Protocol):</b> A client/server protocol (and command) specifically designed for reliably uploading and downloading ASCII or binary files between computers over the Internet.</li>
+        <li><b>TCP/IP (Transmission Control Protocol / Internet Protocol):</b> The four-layer core protocol suite of the Internet. <b>TCP</b> splits outgoing data into datagrams/packets, tracks delivery, retransmits lost pieces, and reassembles them reliably. <b>IP</b> attaches numeric destination IP addresses and routes each datagram across networks.</li>
+        <li><b>SLIP (Serial Line Internet Protocol) vs PPP (Point-to-Point Protocol):</b> Both carry IP packets over dial-up/serial telephone lines. <b>SLIP</b> came first and could only encapsulate packets—it lacked dynamic IP assignment, link testing, and multiplexing. <b>PPP</b> replaced SLIP as the Internet standard using three layers: <b>LCP</b> (Link Control Protocol for setup/testing), <b>NCP</b> (Network Control Protocol for traffic), and <b>IPCP</b> (IP Control Protocol for IP packets).</li>
+        <li><b>Email Protocols (SMTP vs POP3 vs IMAP vs HTTP):</b>
+          <br>&bull; <b>SMTP (Simple Mail Transfer Protocol):</b> Used <b>ONLY to SEND emails</b> (via the Mail Transfer Agent to the recipient's mail server). It cannot retrieve emails!
+          <br>&bull; <b>POP3 (Post Office Protocol Version 3):</b> <b>Downloads all emails</b> from the mail server onto your computer so you can disconnect and read offline (risking downloading spam/viruses if unfiltered).
+          <br>&bull; <b>IMAP (Internet Message Access Protocol):</b> Holds your emails on the server and lets you view folders, downloading only the specific message you click—ideal for slow connections and syncing across phone + laptop.
+          <br>&bull; <b>HTTP:</b> Used for web-based email (Gmail, Yahoo Mail) inside a browser.</li>
+        <li><b>Telnet:</b> An older Internet utility for <b>remote login</b>—gives you a character-based terminal window (default terminal <span class="mono">vt100</span>, Port 23) to work on a distant computer just as if you were sitting in front of it.</li>
+        <li><b>Chat, Voice &amp; Video Protocols:</b> <b>IRC (Internet Relay Chat)</b> handles real-time text chat across channels/rooms. <b>VoIP (Voice over IP)</b> compresses voice into IP packets to make phone calls over the Internet instead of traditional copper telephone lines. <b>H.323</b> (ITU-T standard) and <b>SIP (Session Initiation Protocol)</b> are the two major signaling protocols for video conferencing and VoIP calls (SIP is text-based like HTTP and has largely replaced H.323).</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 11 -->
+    <!-- =================================================================== -->
+    <section id="s11" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">11. Wireless &amp; Mobile Computing (GSM, CDMA, 1G–5G, Wi-Fi vs WiMax)</h2>
+      <p>
+        <b>Wireless</b> simply means communicating without physical cables (continuous connection via radio/wireless), whereas <b>Mobile</b> ("untethered") means the computing device moves freely and is not continuously tied to a base station. A desktop wireless LAN in a historic building is <i>Wireless but NOT Mobile</i>; a laptop used offline in a hotel is <i>Mobile but NOT Wireless</i>; a smartphone is <i>both Wireless and Mobile</i>.
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>GSM (Global System for Mobile communications):</b> International digital cellular standard using narrowband <b>TDMA (Time Division Multiple Access)</b>—splitting a radio frequency into time slots to carry 8 simultaneous encrypted calls. Uses a removable <b>SIM (Subscriber Identity Module)</b> chip card storing subscriber identity and phone number.</li>
+        <li><b>CDMA (Code-Division Multiple Access):</b> Uses <b>spread-spectrum</b> technology (originated in WWII to resist jamming)—instead of giving each user a separate time slot or frequency, everyone transmits across the entire wide band at once, separated by a <b>unique pseudo-random spreading code</b>.</li>
+        <li><b>WLL (Wireless in Local Loop):</b> Connects subscribers' fixed telephones at homes/offices to the public telephone network (PSTN) using radio/microwave signals instead of laying copper wires—great for remote areas and immune to cable vandalism.</li>
+        <li><b>GPRS (General Packet Radio Service):</b> A 2.5G technology sending small packets over mobile networks (56–110 kbps); unlike circuit-switched calls, GPRS users are billed by the <b>amount of data transferred</b> rather than connection duration.</li>
+        <li><b>1G to 5G Evolution:</b> <b>1G</b> (1980s analog voice only, circuit-switched, ~2 kbps) &rarr; <b>2G</b> (1990s digital voice + SMS, GSM/CDMA, 14–16 kbps; 2.5G added GPRS ~104 kbps) &rarr; <b>3G</b> (packet-switched audio, video &amp; data at 384 kbps mobile / 2 Mbps stationary) &rarr; <b>4G</b> (known as <b>MAGIC</b>—<i>Mobile multimedia, Any-where, Global mobility, Integrated wireless, Customized services</i>; all-IP convergence using <b>LTE</b> and <b>WiMax</b> at 100–200 Mbps / 1 Gbps) &rarr; <b>5G</b> (ultra-high speeds &gt;1 Gbps up to 100 Gbps).</li>
+        <li><b>Wi-Fi vs WiMax:</b> <b>Wi-Fi (Wireless Fidelity)</b> creates local wireless hotspots covering about <b>100–300 feet (30–100 m)</b>. <b>WiMax (Worldwide Interoperability for Microwave Access, IEEE 802.16)</b> uses a cellular-like Base Station tower and microwave links to blanket a whole city—reaching up to <b>50 km (30 miles)</b> for fixed stations and <b>5–15 km</b> for mobile stations.</li>
+        <li><b>SMS (Short Message Service):</b> Short alphanumeric text messages routed via an <b>SMSC (Short Message Service Center)</b>, which queries the <b>HLR (Home Location Register)</b> to check if the subscriber is active and where they are roaming.</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 12 -->
+    <!-- =================================================================== -->
+    <section id="s12" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">12. Internetworking Terms, Web Services &amp; Scripting</h2>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>WWW (World Wide Web) vs Internet:</b> The <b>Internet</b> is the global physical/logical network of networks (the highway); the <b>WWW</b> is a service of protocols (HTTP, URLs, HTML) running on top of it (the trucks on the highway).</li>
+        <li><b>Web Browser vs Web Server:</b> A <b>Web Browser</b> (Chrome, Edge, Firefox) is the client software that requests and renders web pages; a <b>Web Server</b> stores websites and responds to browser requests. The opening page of a site is its <b>Home Page</b>; a site hosting links to many other sites plus email/search/forums (like Yahoo) is a <b>Web Portal</b>.</li>
+        <li><b>URL &amp; DNS:</b> Every resource on the Web has a unique address called a <b>URL (Uniform Resource Locator)</b> written as <span class="mono">protocol://server_address/path</span>. Humans remember character-based <b>Domain Names</b> (like <span class="mono">www.cbse.gov.in</span>) instead of numeric IPs, and the <b>DNS (Domain Name System)</b> translates domain names into IP addresses. Common generic extensions: <span class="mono">.com</span> (commercial), <span class="mono">.edu</span> (education), <span class="mono">.gov</span> (government), <span class="mono">.mil</span> (military), <span class="mono">.net</span> (network/ISP), <span class="mono">.org</span> (non-profit), <span class="mono">.biz</span> (business), <span class="mono">.tv</span> (television); plus two-letter country codes like <span class="mono">.in</span> (India), <span class="mono">.uk</span>, <span class="mono">.au</span>, <span class="mono">.nz</span>, <span class="mono">.jp</span>.</li>
+        <li><b>Web Hosting (4 Types):</b> <b>Free Hosting</b> (free sites for small/hobby pages), <b>Virtual / Shared Hosting</b> (your own domain hosted alongside other sites on one provider server—best for small business), <b>Dedicated Hosting</b> (you rent an entire physical server—best for high-traffic e-commerce), and <b>Co-location Hosting</b> (you own the physical server hardware and only rent rack space, power, and fast Internet at the host's data center).</li>
+        <li><b>Web 2.0:</b> Interactive, user-participatory web applications (blogs, wikis, YouTube, RSS, social networks) rather than static read-only pages.</li>
+        <li><b>HTML vs XML vs DHTML:</b> <b>HTML (HyperText Markup Language)</b> uses a <b>fixed, predefined tag set</b> to control the visual layout and hyperlinks of a web page. <b>XML (eXtensible Markup Language)</b> is a meta-language with <b>NO fixed tags</b>—you invent your own tags to store, describe, and transport structured data cleanly. <b>DHTML (Dynamic HTML)</b> combines HTML, CSS style sheets, and scripts so a page animates or reacts to clicks inside the browser without reloading from the server.</li>
+      </ul>
+
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left border-collapse text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)]">
+              <th class="px-3 py-2 font-bold">Basis</th>
+              <th class="px-3 py-2 font-bold">Client-Side Scripting</th>
+              <th class="px-3 py-2 font-bold">Server-Side Scripting</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="px-3 py-2 font-semibold">Where Executed?</td><td class="px-3 py-2">Downloaded &amp; run in the user's <b>Web Browser</b></td><td class="px-3 py-2">Executed on the <b>Web Server</b>; only HTML result is sent</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Browser &amp; Speed</td><td class="px-3 py-2">Browser-dependent; fast UI response; depends on user's PC speed</td><td class="px-3 py-2">Browser-independent; depends on host server speed</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Database Access</td><td class="px-3 py-2">Cannot access server files or databases</td><td class="px-3 py-2">Can access databases, process forms &amp; passwords</td></tr>
+            <tr><td class="px-3 py-2 font-semibold">Examples</td><td class="px-3 py-2"><b>JavaScript, VBScript</b> <i>(Ignore book p.445 PHP typo!)</i></td><td class="px-3 py-2"><b>PHP, ASP, JSP, Perl</b> (and Python backends)</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 13 -->
+    <!-- =================================================================== -->
+    <section id="s13" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">13. Network Security, Malware, Cookies &amp; Cyber Law (10.13–10.15)</h2>
+      <p>
+        Networks face three main types of security holes (Sumita Arora p. 446): <b>Physical security holes</b> (someone physically accesses a machine or guesses passwords), <b>Software security holes</b> (bugs in privileged programs), and <b>Inconsistent usage holes</b> (badly configured hardware/software combinations). To defend a network, organizations use <b>Authorization</b>, <b>Authentication</b> (passwords, encrypted smart cards, biometrics), and a <b>Firewall</b>—a hardware or software barrier that inspects and filters incoming/outgoing traffic according to security rules (note: a firewall blocks external attacks, not internal misuse or files willingly downloaded by users).
+      </p>
+      <ul class="list-disc pl-6 space-y-2 text-sm">
+        <li><b>Cookies:</b> Small plain-text files stored on your computer by a web browser when you visit a site, used to remember login state, shopping carts, or preferences. <b>Crucial CBSE Trap: Cookies are NOT viruses or malware</b>, though they raise privacy concerns if used for tracking.</li>
+        <li><b>Hacker vs Cracker:</b> Traditionally, a <b>Hacker</b> is a skilled programmer or ethical ("white-hat") tester who explores systems to find and fix security flaws. A <b>Cracker</b> ("black-hat") breaks passwords and security systems with malicious criminal intent to steal or destroy data.</li>
+        <li><b>Virus vs Worm vs Trojan Horse (Guaranteed Comparison!):</b>
+          <br>&bull; <b>Virus (Vital Information Resources Under Siege):</b> Attaches itself to an existing host file/program and requires <b>human action</b> (opening/sharing the infected file) to spread.
+          <br>&bull; <b>Worm:</b> A standalone self-replicating malware program that needs <b>NO host file</b> and <b>NO human action</b>—it spreads automatically across network connections, slowing down networks.
+          <br>&bull; <b>Trojan Horse:</b> Malicious code disguised as useful, legitimate software (like a free game or converter). It does not self-replicate, but once installed it opens a hidden backdoor for attackers.</li>
+        <li><b>Other Threats &amp; Cyber Law:</b> <b>Spam</b> (unsolicited bulk junk emails), <b>Spyware</b> (secretly records user activity/keystrokes), <b>Phishing</b> (fake emails/pages tricking users into entering bank passwords). Online banking/e-commerce relies on <b>HTTPS (SSL/TLS)</b> and <b>Digital Signatures/Certificates</b>, and cyber crimes in India are governed by the <b>Information Technology Act, 2000 (IT Act 2000)</b>.</li>
+      </ul>
+    </section>
+
+    <!-- =================================================================== -->
+    <!-- SECTION 14 -->
+    <!-- =================================================================== -->
+    <section id="s14" class="bg-[var(--card)] border border-[var(--border)] rounded-2xl p-6 space-y-4 text-[15px]">
+      <h2 class="text-xl font-bold border-b border-[var(--card-border)] pb-2 text-[var(--primary)]">14. Master Appendix: All 26 Full Forms &amp; Last-Minute Checklist</h2>
+      <div class="overflow-x-auto rounded-xl border border-[var(--border)]">
+        <table class="w-full text-left border-collapse text-xs sm:text-sm">
+          <thead>
+            <tr class="border-b border-[var(--border)] bg-[var(--background)]">
+              <th class="px-3 py-2 font-bold">Acronym</th>
+              <th class="px-3 py-2 font-bold">Full Form</th>
+              <th class="px-3 py-2 font-bold">Acronym</th>
+              <th class="px-3 py-2 font-bold">Full Form</th>
+            </tr>
+          </thead>
+          <tbody class="divide-y divide-[var(--card-border)]">
+            <tr><td class="px-3 py-1.5 mono font-bold">ARPANET</td><td class="px-3 py-1.5">Advanced Research Projects Agency NETwork</td><td class="px-3 py-1.5 mono font-bold">NSFnet</td><td class="px-3 py-1.5">National Science Foundation Network</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">PAN / LAN</td><td class="px-3 py-1.5">Personal / Local Area Network</td><td class="px-3 py-1.5 mono font-bold">MAN / WAN</td><td class="px-3 py-1.5">Metropolitan / Wide Area Network</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">NIC / NIU</td><td class="px-3 py-1.5">Network Interface Card / Unit</td><td class="px-3 py-1.5 mono font-bold">MAC</td><td class="px-3 py-1.5">Media Access Control</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">MODEM</td><td class="px-3 py-1.5">Modulator - Demodulator</td><td class="px-3 py-1.5 mono font-bold">RJ-45</td><td class="px-3 py-1.5">Registered Jack-45</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">UTP / STP</td><td class="px-3 py-1.5">Unshielded / Shielded Twisted Pair</td><td class="px-3 py-1.5 mono font-bold">BNC / AUI</td><td class="px-3 py-1.5">Bayone-Neill-Concelman / Attachment Unit Interface</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">HTTP / HTTPS</td><td class="px-3 py-1.5">HyperText Transfer Protocol (Secure)</td><td class="px-3 py-1.5 mono font-bold">FTP</td><td class="px-3 py-1.5">File Transfer Protocol</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">TCP / IP</td><td class="px-3 py-1.5">Transmission Control Protocol / Internet Protocol</td><td class="px-3 py-1.5 mono font-bold">SLIP / PPP</td><td class="px-3 py-1.5">Serial Line IP / Point-to-Point Protocol</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">SMTP</td><td class="px-3 py-1.5">Simple Mail Transfer Protocol</td><td class="px-3 py-1.5 mono font-bold">POP3 / IMAP</td><td class="px-3 py-1.5">Post Office Protocol 3 / Internet Message Access Protocol</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">VoIP / SIP</td><td class="px-3 py-1.5">Voice over IP / Session Initiation Protocol</td><td class="px-3 py-1.5 mono font-bold">IRC</td><td class="px-3 py-1.5">Internet Relay Chat</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">GSM / TDMA</td><td class="px-3 py-1.5">Global System for Mobile / Time Division Multiple Access</td><td class="px-3 py-1.5 mono font-bold">CDMA / SIM</td><td class="px-3 py-1.5">Code-Division Multiple Access / Subscriber Identity Module</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">WLL / GPRS</td><td class="px-3 py-1.5">Wireless in Local Loop / General Packet Radio Service</td><td class="px-3 py-1.5 mono font-bold">Wi-Fi / WiMax</td><td class="px-3 py-1.5">Wireless Fidelity / Worldwide Interoperability for Microwave Access</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">WWW / URL</td><td class="px-3 py-1.5">World Wide Web / Uniform Resource Locator</td><td class="px-3 py-1.5 mono font-bold">DNS</td><td class="px-3 py-1.5">Domain Name System</td></tr>
+            <tr><td class="px-3 py-1.5 mono font-bold">HTML / XML</td><td class="px-3 py-1.5">HyperText / eXtensible Markup Language</td><td class="px-3 py-1.5 mono font-bold">VIRUS</td><td class="px-3 py-1.5">Vital Information Resources Under Siege</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </div>
+</body>
+</html>
