@@ -1,0 +1,1347 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>CBSE Class 12 CS (083) Networking Pre-Board Mastery Lab (Sumita Arora Ch 10)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    :root {
+      --background: #f8fafc;
+      --foreground: #0f172a;
+      --card: #ffffff;
+      --card-border: #e2e8f0;
+      --border: #cbd5e1;
+      --muted-foreground: #475569;
+      --primary: #2563eb;
+      --primary-foreground: #ffffff;
+      --accent: #dbeafe;
+      --success: #16a34a;
+      --warning: #d97706;
+      --error: #dc2626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --background: #0b1120;
+        --foreground: #f1f5f9;
+        --card: #111827;
+        --card-border: #1e293b;
+        --border: #334155;
+        --muted-foreground: #94a3b8;
+        --primary: #3b82f6;
+        --primary-foreground: #ffffff;
+        --accent: #1e3a8a;
+        --success: #22c55e;
+        --warning: #f59e0b;
+        --error: #ef4444;
+      }
+    }
+    .mono { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; }
+    .print-only { display: none; }
+    @media print {
+      .no-print { display: none !important; }
+      .print-only { display: block !important; }
+      body { background: #ffffff !important; color: #111827 !important; font-size: 11px !important; }
+      .print-card { border: 1px solid #d1d5db !important; break-inside: avoid; page-break-inside: avoid; background: #ffffff !important; color: #111827 !important; }
+    }
+  </style>
+</head>
+<body class="bg-[var(--background)] text-[var(--foreground)] antialiased m-0 p-0">
+  <div class="max-w-6xl mx-auto px-4 py-5 space-y-5">
+
+    <!-- Header -->
+    <header class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-4 print-card">
+      <div>
+        <div class="flex flex-wrap items-center gap-2 mb-1">
+          <span class="px-2 py-0.5 rounded-full text-xs font-semibold bg-[var(--primary)] text-[var(--primary-foreground)]">CBSE Class 12 CS (083)</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Computer Networks (10–17M Pre-Board)</span>
+          <span class="px-2 py-0.5 rounded-full text-xs font-medium border border-[var(--border)] text-[var(--muted-foreground)]">Sumita Arora Ch 10 (p. 389–446 + Security)</span>
+        </div>
+        <h1 class="text-xl font-bold tracking-tight">Computer Networks Pre-Board Mastery Lab</h1>
+        <p class="text-xs text-[var(--muted-foreground)] mt-0.5">Intuition-first visual simulators for <span class="font-semibold text-[var(--foreground)]">Switching, Topologies, Devices, 5-Mark Case Studies, Protocols, Web &amp; Security</span> + 25 Exam Traps Drill.</p>
+      </div>
+      <div class="flex items-center gap-2 no-print">
+        <a href="./case-study-mini.html" class="px-3 py-1.5 rounded-lg border border-[var(--border)] bg-[var(--background)] hover:opacity-80 text-xs font-semibold">Mini Case-Study Lab</a>
+        <button onclick="window.print()" class="px-3 py-1.5 rounded-lg bg-[var(--primary)] text-[var(--primary-foreground)] hover:opacity-90 text-xs font-semibold cursor-pointer">Print / Save PDF</button>
+      </div>
+    </header>
+
+    <!-- Navigation Tabs -->
+    <nav id="navTabs" class="flex flex-wrap gap-2 no-print"></nav>
+
+    <!-- Main Dynamic Tab Stage -->
+    <main id="tabContent" class="space-y-5 no-print"></main>
+
+    <!-- Printable Complete Study Packet -->
+    <section id="printPacket" class="print-only space-y-4"></section>
+
+  </div>
+
+  <script>
+    // =========================================================================
+    // SHARED HELPERS
+    // =========================================================================
+    function htmlTable(headers, rows, opts = {}) {
+      const { highlightCol = -1, rowClassFn = null } = opts;
+      return `
+        <div class="overflow-x-auto rounded-lg border border-[var(--border)] bg-[var(--background)]">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="border-b border-[var(--border)] bg-[var(--card)] text-[var(--muted-foreground)]">
+                ${headers.map((h, i) => `<th class="px-2.5 py-1.5 font-semibold whitespace-nowrap ${i === highlightCol ? 'text-[var(--primary)]' : ''}">${h}</th>`).join('')}
+              </tr>
+            </thead>
+            <tbody>
+              ${rows.map((r, ri) => {
+                const rc = rowClassFn ? rowClassFn(r, ri) : '';
+                return `
+                  <tr class="border-b border-[var(--card-border)] ${rc}">
+                    ${r.map((cell, ci) => `<td class="px-2.5 py-1.5 align-top ${ci === highlightCol ? 'font-bold text-[var(--primary)]' : ''}">${cell}</td>`).join('')}
+                  </tr>
+                `;
+              }).join('')}
+            </tbody>
+          </table>
+        </div>
+      `;
+    }
+
+    function pillBtn(active, label, onclickJs) {
+      return `<button onclick="${onclickJs}" class="px-3 py-1.5 rounded-lg border text-xs font-semibold cursor-pointer transition ${
+        active
+          ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+          : 'bg-[var(--background)] text-[var(--foreground)] border-[var(--border)] hover:opacity-85'
+      }">${label}</button>`;
+    }
+
+    // =========================================================================
+    // STATE
+    // =========================================================================
+    const TABS = [
+      { id: 'core',       label: '1. Zero-to-Hero & Media' },
+      { id: 'topo',       label: '2. Topologies & Devices' },
+      { id: 'casestudy',  label: '3. 5-Mark Case Study Lab' },
+      { id: 'protocols',  label: '4. Protocols, Web & Security' },
+      { id: 'hard',       label: '5. Hard PYQs (1 Card = 1 Q)' },
+      { id: 'quiz',       label: '6. 25 Traps & Full Forms' },
+    ];
+    let activeTab = 'core';
+
+    const state = {
+      switching: 'packet',
+      mediaGroup: 'all',
+      topology: 'star',
+      device: 'switch',
+      caseId: 'lantaastic',
+      caseLayout: 'mst',
+      protoFilter: 'all',
+      hardFilter: 'all',
+      hardRevealed: {},
+      hardHints: {},
+      quizAnswers: {},
+      ffFilter: 'all',
+    };
+
+    // =========================================================================
+    // TAB 1: ZERO-TO-HERO VISUAL MAP, SWITCHING & TRANSMISSION MEDIA
+    // =========================================================================
+    const SWITCHING_MODES = {
+      circuit: {
+        name: 'Circuit Switching',
+        analogy: 'Old-school Landline Phone (PSTN): Operator plugs a dedicated copper wire end-to-end BEFORE you speak.',
+        how: [
+          'Step 1: Establish a complete physical end-to-end dedicated path first.',
+          'Step 2: Send all data along that exact locked path.',
+          'Step 3: Tear down path after call ends.'
+        ],
+        pros: 'Guaranteed constant bandwidth, zero packet reordering, ideal for continuous voice.',
+        cons: 'Wastes bandwidth during silent/idle gaps; slow setup before sending.',
+        examKey: 'Phrase clue: "dedicated physical path established before communication" -> Circuit Switching.'
+      },
+      message: {
+        name: 'Message Switching',
+        analogy: 'Relay Courier Post Office: Deliver the ENTIRE box of letters to Hub 1, store in warehouse (disk), wait for a free truck to Hub 2.',
+        how: [
+          'Step 1: Send the entire message (no size limit) to the first switching office.',
+          'Step 2: Store the WHOLE message on HARD DISK ("store and forward").',
+          'Step 3: Wait for a free outgoing link, forward one hop at a time.'
+        ],
+        pros: 'No limit on block/message size; handles congested links by buffering.',
+        cons: 'Very slow (disk access + waiting for whole message at every hop).',
+        examKey: 'Phrase clue: "store and forward entire message on disk, no block limit" -> Message Switching.'
+      },
+      packet: {
+        name: 'Packet Switching',
+        analogy: 'WhatsApp / Internet Postcards: Rip a big letter into numbered postcards (1, 2, 3), send each along the fastest free road, reassemble at destination!',
+        how: [
+          'Step 1: Split data into fixed-size numbered Packets (tight upper size limit).',
+          'Step 2: Switching nodes keep packets in MAIN MEMORY (RAM), NOT disk -> ultra fast!',
+          'Step 3: Packets travel independently via different hops and reassemble in order (TCP).'
+        ],
+        pros: 'High throughput, fast RAM buffering, shared bandwidth, resilient if one link breaks.',
+        cons: 'Packets can arrive out of order (TCP must re-sequence & request lost ones).',
+        examKey: 'Phrase clue: "fixed-size packets, main memory, dynamic independent paths, Internet" -> Packet Switching.'
+      }
+    };
+
+    function renderSwitchingSvg(mode) {
+      if (mode === 'circuit') {
+        return `
+          <svg viewBox="0 0 540 130" class="w-full h-auto">
+            <rect x="10" y="38" width="85" height="52" rx="8" fill="var(--accent)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="52" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Sender</text>
+            <text x="52" y="76" text-anchor="middle" font-size="9" fill="var(--primary)">Locked Line</text>
+            <circle cx="170" cy="64" r="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="170" y="68" text-anchor="middle" font-size="10" fill="var(--foreground)">S1</text>
+            <circle cx="270" cy="30" r="14" fill="var(--card)" stroke="var(--border)" stroke-width="1.5" opacity="0.45"/>
+            <text x="270" y="34" text-anchor="middle" font-size="10" fill="var(--muted-foreground)" opacity="0.5">S2</text>
+            <circle cx="270" cy="95" r="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="270" y="99" text-anchor="middle" font-size="10" fill="var(--foreground)">S3</text>
+            <circle cx="370" cy="64" r="14" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="370" y="68" text-anchor="middle" font-size="10" fill="var(--foreground)">S4</text>
+            <rect x="445" y="38" width="85" height="52" rx="8" fill="var(--accent)" stroke="var(--primary)" stroke-width="2"/>
+            <text x="487" y="61" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Receiver</text>
+            <text x="487" y="76" text-anchor="middle" font-size="9" fill="var(--primary)">Dedicated</text>
+            <path d="M95 64 L156 64 M184 69 L256 93 M284 93 L356 69 M384 64 L445 64" stroke="var(--primary)" stroke-width="3.5" fill="none"/>
+            <path d="M184 57 L256 32 M284 32 L356 57" stroke="var(--border)" stroke-width="1.2" stroke-dasharray="4 4" fill="none"/>
+            <text x="270" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">1 Dedicated Copper Path Reserved S1 -> S3 -> S4 (Nobody else can use it!)</text>
+          </svg>
+        `;
+      }
+      if (mode === 'message') {
+        return `
+          <svg viewBox="0 0 540 130" class="w-full h-auto">
+            <rect x="10" y="38" width="85" height="52" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="2"/>
+            <text x="52" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Sender</text>
+            <text x="52" y="75" text-anchor="middle" font-size="9" fill="var(--warning)">Full Msg Box</text>
+            <rect x="150" y="35" width="82" height="58" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="2"/>
+            <text x="191" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">Office 1</text>
+            <text x="191" y="72" text-anchor="middle" font-size="9" fill="var(--warning)">Save on DISK</text>
+            <text x="191" y="84" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">Wait free link</text>
+            <rect x="308" y="35" width="82" height="58" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="2"/>
+            <text x="349" y="57" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">Office 2</text>
+            <text x="349" y="72" text-anchor="middle" font-size="9" fill="var(--warning)">Save on DISK</text>
+            <text x="349" y="84" text-anchor="middle" font-size="8" fill="var(--muted-foreground)">Forward whole</text>
+            <rect x="445" y="38" width="85" height="52" rx="8" fill="var(--card)" stroke="var(--warning)" stroke-width="2"/>
+            <text x="487" y="60" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Receiver</text>
+            <text x="487" y="75" text-anchor="middle" font-size="9" fill="var(--warning)">1 Giant Unit</text>
+            <path d="M95 64 L150 64 M232 64 L308 64 M390 64 L445 64" stroke="var(--warning)" stroke-width="3" stroke-dasharray="6 3" fill="none"/>
+            <text x="270" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--warning)">Store &amp; Forward Entire Message on Disk (No size limit, high delay)</text>
+          </svg>
+        `;
+      }
+      return `
+        <svg viewBox="0 0 540 130" class="w-full h-auto">
+          <rect x="10" y="38" width="85" height="52" rx="8" fill="var(--accent)" stroke="var(--success)" stroke-width="2"/>
+          <text x="52" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Sender</text>
+          <text x="52" y="74" text-anchor="middle" font-size="9" fill="var(--success)">Split [1][2][3]</text>
+          <circle cx="170" cy="64" r="15" fill="var(--card)" stroke="var(--success)" stroke-width="2"/>
+          <text x="170" y="68" text-anchor="middle" font-size="9" fill="var(--foreground)">RAM</text>
+          <circle cx="270" cy="28" r="15" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+          <text x="270" y="32" text-anchor="middle" font-size="9" fill="var(--foreground)">R1</text>
+          <circle cx="270" cy="95" r="15" fill="var(--card)" stroke="var(--success)" stroke-width="2"/>
+          <text x="270" y="99" text-anchor="middle" font-size="9" fill="var(--foreground)">R2</text>
+          <circle cx="370" cy="64" r="15" fill="var(--card)" stroke="var(--success)" stroke-width="2"/>
+          <text x="370" y="68" text-anchor="middle" font-size="9" fill="var(--foreground)">RAM</text>
+          <rect x="445" y="38" width="85" height="52" rx="8" fill="var(--accent)" stroke="var(--success)" stroke-width="2"/>
+          <text x="487" y="59" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Receiver</text>
+          <text x="487" y="74" text-anchor="middle" font-size="9" fill="var(--success)">Sort 1->2->3</text>
+          <path d="M95 64 L155 64 M185 57 L255 30 M285 30 L355 57 M385 64 L445 64" stroke="var(--primary)" stroke-width="2.5" fill="none"/>
+          <path d="M185 69 L255 93 M285 93 L355 69" stroke="var(--success)" stroke-width="2.5" fill="none"/>
+          <rect x="210" y="25" width="22" height="15" rx="3" fill="var(--primary)"/><text x="221" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">P1</text>
+          <rect x="308" y="25" width="22" height="15" rx="3" fill="var(--primary)"/><text x="319" y="36" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">P3</text>
+          <rect x="259" y="62" width="22" height="15" rx="3" fill="var(--success)"/><text x="270" y="73" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">P2</text>
+          <text x="270" y="122" text-anchor="middle" font-size="10" font-weight="700" fill="var(--success)">Packets in RAM take independent routes &amp; reassemble at destination (Internet!)</text>
+        </svg>
+      `;
+    }
+
+    const MEDIA_DATA = [
+      { kind: 'guided',   name: 'UTP (Unshielded Twisted Pair)', maxDist: '100 m',  speed: 'Up to 40 Gbps (CAT8); 100 Mbps–1 Gbps common', cost: 'Cheapest', noise: 'High interference (twisting reduces crosstalk)', when: 'Standard indoor office/school LANs, cheap & flexible (CAT1-CAT8).' },
+      { kind: 'guided',   name: 'STP (Shielded Twisted Pair)',   maxDist: '100 m',  speed: 'Up to 500 Mbps+', cost: 'Moderate', noise: 'Moderate (foil shield + needs grounding both ends)', when: 'LANs with extra EMI where UTP fails, heavier & costlier.' },
+      { kind: 'guided',   name: 'Coaxial — Thinnet',             maxDist: '185 m',  speed: '10 Mbps (400 Mbps CATV max)', cost: 'Cheap', noise: 'Moderate', when: 'Older Bus LANs & CCTV/Cable TV.' },
+      { kind: 'guided',   name: 'Coaxial — Thicknet',            maxDist: '500 m',  speed: '10 Mbps (10k voice calls)', cost: 'Moderate', noise: 'Low', when: 'Campus backbones up to 500 m; repeater every 1 km digital.' },
+      { kind: 'guided',   name: 'Optical Fiber (Single / Multinode)', maxDist: '2 km / 100 km', speed: '100 Mbps – 2+ Gbps', cost: 'Most Expensive', noise: 'NONE (immune to EMI, impossible to tap!)', when: 'HIGH SPEED + SECURE + LONG DISTANCE between campus buildings or cities!' },
+      { kind: 'unguided', name: 'Radio Waves',                   maxDist: '~10 miles', speed: 'Moderate', cost: 'Medium', noise: 'Insecure, weather sensitive', when: 'Omnidirectional + PENETRATES WALLS/BUILDINGS + Mobility (taxi, Wi-Fi, hilly terrain)!' },
+      { kind: 'unguided', name: 'Terrestrial Microwave',         maxDist: '~100 km (30 mi repeaters)', speed: 'High', cost: 'High (towers)', noise: 'Weather/rain + multipath fading', when: 'Line-of-sight directional dish antennas (across mountains/oceans without cables).' },
+      { kind: 'unguided', name: 'Satellite Microwave',           maxDist: 'Global (22,300 mi orbit)', speed: 'High (>3 GHz)', cost: 'Very High', noise: 'Atmospheric loss >30 GHz', when: 'Intercontinental, remote/hilly/ocean coverage, disaster backup, multiple transponders.' },
+      { kind: 'unguided', name: 'Infrared (IR)',                 maxDist: 'Short (Room)', speed: 'Moderate', cost: 'Low (no license)', noise: 'Secure (blocked by walls)', when: 'Within ONE room only (TV remote, wireless mouse) — CANNOT pass through walls!' },
+      { kind: 'unguided', name: 'Laser',                         maxDist: 'Point-to-point buildings', speed: 'Faster than microwave', cost: 'Medium', noise: 'Adversely affected by weather/fog', when: 'Unidirectional direct line-of-sight building-to-building link.' }
+    ];
+
+    function renderCoreTab() {
+      const sw = SWITCHING_MODES[state.switching];
+      const mediaRows = MEDIA_DATA.filter(m => state.mediaGroup === 'all' || m.kind === state.mediaGroup);
+
+      return `
+        <!-- 30-second Foundation Cards -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">Part A: Zero-to-Hero Network Basics (Book p. 389–398)</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--accent)] text-xs font-semibold">Foundation (2–3 Marks)</span>
+          </div>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">1. Network &amp; Nodes</div>
+              <p><b>Computer Network:</b> 2+ <b>autonomous</b> devices (cannot force-start/stop each other) sharing data &amp; hardware (printers, files).</p>
+              <p><b>Node/Host/Workstation:</b> Any computer attached to a network. <b>Server:</b> Dedicated machine serving files/printers/requests to <b>Clients</b>.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">2. P2P vs Client-Server</div>
+              <p><b>Peer-to-Peer (P2P):</b> All PCs equal (<b>non-dedicated server</b>), limit <b>&le;10 PCs</b>, cheap, <b>NO central security/backup</b>.</p>
+              <p><b>Client-Server (Master-Slave):</b> <b>Dedicated server</b>, centralized security, dedicated admin, easy server backup.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">3. Evolution Timeline</div>
+              <p><b>1969 ARPANET:</b> 1st network (US Defense + Universities, shut down 1990).</p>
+              <p><b>Mid-1980s NSFnet:</b> High-capacity academic/engineering network (no business, stopped 1995).</p>
+              <p><b>1990s Internet:</b> Inter-networking of ARPANET + NSFnet + private networks via <b>TCP/IP</b>.</p>
+            </div>
+          </div>
+
+          <!-- Network Types by Size -->
+          <div class="pt-1">
+            <div class="font-bold text-xs mb-2">Network Types by Geographical Spread (Book p. 392–394)</div>
+            ${htmlTable(
+              ['Type', 'Full Form', 'Range / Size', 'Key Exam Facts &amp; Examples'],
+              [
+                ['<b>PAN</b>', 'Personal Area Network', '~10 meters', 'Devices of ONE person: laptop + phone + Bluetooth speaker / portable printer.'],
+                ['<b>LAN</b>', 'Local Area Network', 'Up to 1 km', 'Single room/office/building/campus. Single network, low cost, high speed (Ethernet/Wi-Fi).'],
+                ['<b>MAN</b>', 'Metropolitan Area Network', 'City (~10–50 km)', 'Spans a city (e.g., Cable TV network). <i>Note: Book p.392 has a typo calling MAN "PAN" — it means MAN!</i>'],
+                ['<b>WAN</b>', 'Wide Area Network', 'Countries / Globe', 'Network of many LANs via leased lines/satellites. High cost. <b>Internet = giant WAN!</b> (WWW is only part of Internet).']
+              ]
+            )}
+          </div>
+        </section>
+
+        <!-- Interactive Switching Lab -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Part B: Interactive Switching Techniques Simulator (Book p. 398–399)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Click each technique to see how data actually travels across intermediate nodes:</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${pillBtn(state.switching === 'circuit', 'Circuit Switching', "state.switching='circuit'; render();")}
+              ${pillBtn(state.switching === 'message', 'Message Switching', "state.switching='message'; render();")}
+              ${pillBtn(state.switching === 'packet',  'Packet Switching',  "state.switching='packet'; render();")}
+            </div>
+          </div>
+
+          <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+            ${renderSwitchingSvg(state.switching)}
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-sm text-[var(--primary)]">${sw.name}</div>
+              <div class="italic text-[var(--muted-foreground)]">Analogy: ${sw.analogy}</div>
+              <ul class="list-disc pl-4 space-y-0.5 pt-1">${sw.how.map(h => `<li>${h}</li>`).join('')}</ul>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div><b class="text-[var(--success)]">Pros:</b> ${sw.pros}</div>
+              <div><b class="text-[var(--error)]">Cons:</b> ${sw.cons}</div>
+              <div class="p-2 rounded border border-[var(--primary)] bg-[var(--card)] font-semibold">${sw.examKey}</div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Data Communication Terminologies + Traps -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <h2 class="text-base font-bold">Part C: Data Rate Units, Bandwidth &amp; Famous Traps (Book p. 399–400)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--warning)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-[var(--warning)]">TRAP 1: Small 'b' vs Capital 'B'</div>
+              <p><span class="mono font-bold">bps / kbps / mbps</span> = <b>bits</b> per second (lowercase b).</p>
+              <p><span class="mono font-bold">Bps / Kbps / Mbps</span> = <b>Bytes</b> per second (Capital B = 8 bits!).</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--warning)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-[var(--warning)]">TRAP 2: 1000 vs 1024 Multiplier!</div>
+              <p><b>Data Transfer Rates:</b> kilo = <b>1000</b> (<span class="mono">64 kbps = 64,000 bps</span>).</p>
+              <p><b>Storage Memory:</b> Kilo = <b>1024</b> (<span class="mono">1 KB = 1024 Bytes</span>).</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-[var(--primary)]">Baud vs Bandwidth</div>
+              <p><b>Baud:</b> Signal/symbol changes per second on a channel (capacity unit).</p>
+              <p><b>Bandwidth:</b> Max frequency width (<span class="mono">f_max - f_min</span> in Hz/MHz/GHz) OR data rate. <b>Broadband</b> = high BW; <b>Narrowband</b> = low BW.</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Transmission Media Explorer -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Part D: Guided &amp; Unguided Transmission Media (Book p. 400–406, 419–420)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Exact distances, speeds, and CBSE "Choose X When..." rules.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${pillBtn(state.mediaGroup === 'all',      'All Media (10)',     "state.mediaGroup='all'; render();")}
+              ${pillBtn(state.mediaGroup === 'guided',   'Guided / Wired (5)', "state.mediaGroup='guided'; render();")}
+              ${pillBtn(state.mediaGroup === 'unguided', 'Unguided / Wireless (5)', "state.mediaGroup='unguided'; render();")}
+            </div>
+          </div>
+          ${htmlTable(
+            ['Medium', 'Max Range / Segment', 'Speed', 'Cost', 'Interference / Noise', 'Choose in Exam When...'],
+            mediaRows.map(m => [`<b>${m.name}</b>`, `<span class="mono font-semibold">${m.maxDist}</span>`, m.speed, m.cost, m.noise, m.when])
+          )}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 2: TOPOLOGIES & NETWORK DEVICES LAB
+    // =========================================================================
+    const TOPO_DATA = {
+      star: {
+        name: 'Star Topology',
+        links: 'n cables (each node -> Central Switch/Hub)',
+        pros: 'Easy fault diagnosis & isolation (unplug 1 bad cable), adding new node does not break network, simple access protocol, preferred in CBSE campus case studies!',
+        cons: 'Single point of failure (if central Hub/Switch dies, ENTIRE network fails), needs longer total cable.',
+        when: 'Almost ALWAYS the best answer in CBSE case studies for connecting campus blocks or PCs inside a lab!',
+        svg: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <rect x="135" y="74" width="90" height="40" rx="8" fill="var(--accent)" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="180" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Switch/Hub</text>
+            <text x="180" y="106" text-anchor="middle" font-size="9" fill="var(--primary)">Central Node</text>
+            ${[[60,35,'PC1'],[300,35,'PC2'],[60,155,'PC3'],[300,155,'PC4'],[180,22,'Server']].map(([x,y,l]) => `
+              <line x1="180" y1="94" x2="${x}" y2="${y}" stroke="var(--primary)" stroke-width="2"/>
+              <rect x="${x-26}" y="${y-14}" width="52" height="28" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">${l}</text>
+            `).join('')}
+          </svg>
+        `
+      },
+      bus: {
+        name: 'Bus (Linear) Topology',
+        links: '1 shared backbone cable + 2 Terminators',
+        pros: 'SHORTEST cable length, CHEAPEST to install, easy to extend with a repeater.',
+        cons: 'Fault diagnosis/isolation is hard, backbone break crashes network, terminators needed at both ends to absorb signals.',
+        when: 'When CBSE asks for "least cable length / cheapest linear layout" (with Terminators at both ends!).',
+        svg: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <line x1="40" y1="95" x2="320" y2="95" stroke="var(--primary)" stroke-width="4"/>
+            <rect x="20" y="83" width="22" height="24" rx="4" fill="var(--warning)"/><text x="31" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+            <rect x="318" y="83" width="22" height="24" rx="4" fill="var(--warning)"/><text x="329" y="98" text-anchor="middle" font-size="9" font-weight="700" fill="#fff">T</text>
+            ${[[85,40,'PC1'],[180,40,'Server'],[275,40,'PC2'],[130,150,'PC3'],[230,150,'Printer']].map(([x,y,l]) => `
+              <line x1="${x}" y1="95" x2="${x}" y2="${y}" stroke="var(--border)" stroke-width="2"/>
+              <rect x="${x-28}" y="${y-14}" width="56" height="28" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
+              <text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">${l}</text>
+            `).join('')}
+            <text x="180" y="182" text-anchor="middle" font-size="9" fill="var(--warning)" font-weight="700">T = Terminators absorb signal at both ends!</text>
+          </svg>
+        `
+      },
+      ring: {
+        name: 'Ring (Circular) Topology',
+        links: 'n links (each node connects to exactly 2 neighbors)',
+        pros: 'Short cable, no wiring closet needed, great for unidirectional Optical Fiber (signal repeated at every node).',
+        cons: 'If ONE node fails, ENTIRE ring stops! Hard to reconfigure or diagnose fault.',
+        when: 'High-speed optical fiber loops or token-passing networks.',
+        svg: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <circle cx="180" cy="95" r="62" fill="none" stroke="var(--primary)" stroke-width="2.5"/>
+            ${[[180,33,'N1'],[242,95,'N2'],[180,157,'N3'],[118,95,'N4']].map(([x,y,l]) => `
+              <rect x="${x-24}" y="${y-14}" width="48" height="28" rx="6" fill="var(--card)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">${l}</text>
+            `).join('')}
+            <text x="180" y="99" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">Unidirectional Token</text>
+          </svg>
+        `
+      },
+      tree: {
+        name: 'Tree Topology (Hybrid)',
+        links: 'Backbone bus + Star branches',
+        pros: 'Hierarchical flow of data & control (best for multi-department buildings), point-to-point segments.',
+        cons: 'If backbone breaks, entire branch goes down; harder to wire than simple star/bus.',
+        when: 'Connecting multiple Star-wired departments/floors onto one campus Bus backbone (hybrid!).',
+        svg: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            <line x1="40" y1="45" x2="320" y2="45" stroke="var(--primary)" stroke-width="3.5"/>
+            <line x1="100" y1="45" x2="100" y2="95" stroke="var(--primary)" stroke-width="2"/>
+            <line x1="260" y1="45" x2="260" y2="95" stroke="var(--primary)" stroke-width="2"/>
+            <rect x="65" y="90" width="70" height="24" rx="5" fill="var(--accent)" stroke="var(--primary)"/><text x="100" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="var(--foreground)">Hub A</text>
+            <rect x="225" y="90" width="70" height="24" rx="5" fill="var(--accent)" stroke="var(--primary)"/><text x="260" y="106" text-anchor="middle" font-size="9" font-weight="700" fill="var(--foreground)">Hub B</text>
+            ${[[60,155,'A1'],[140,155,'A2'],[220,155,'B1'],[300,155,'B2']].map(([x,y,l],i) => `
+              <line x1="${i<2?100:260}" y1="114" x2="${x}" y2="${y}" stroke="var(--border)" stroke-width="1.8"/>
+              <rect x="${x-22}" y="${y-12}" width="44" height="24" rx="5" fill="var(--card)" stroke="var(--border)"/><text x="${x}" y="${y+4}" text-anchor="middle" font-size="9" font-weight="700" fill="var(--foreground)">${l}</text>
+            `).join('')}
+            <text x="180" y="25" text-anchor="middle" font-size="10" font-weight="700" fill="var(--primary)">Bus Backbone + Star Sub-branches (Hybrid)</text>
+          </svg>
+        `
+      },
+      mesh: {
+        name: 'Mesh & Fully Connected',
+        links: 'Fully Connected = n(n - 1) / 2 links! (e.g., 5 nodes = 10 cables)',
+        pros: 'Maximum reliability, backup/alternate routes, high security & privacy, easy fault diagnosis.',
+        cons: 'MOST EXPENSIVE, bulk wiring, complex installation.',
+        when: 'Crucial/Military networks that MUST NOT fail at any cost (Book p. 412!).',
+        svg: `
+          <svg viewBox="0 0 360 190" class="w-full h-auto">
+            ${(() => {
+              const pts = [[180,26],[280,75],[245,155],[115,155],[80,75]];
+              let lines = '';
+              for (let i = 0; i < pts.length; i++) {
+                for (let j = i + 1; j < pts.length; j++) {
+                  lines += `<line x1="${pts[i][0]}" y1="${pts[i][1]}" x2="${pts[j][0]}" y2="${pts[j][1]}" stroke="var(--primary)" stroke-width="1.5" opacity="0.7"/>`;
+                }
+              }
+              return lines + pts.map(([x,y], idx) => `
+                <circle cx="${x}" cy="${y}" r="16" fill="var(--card)" stroke="var(--primary)" stroke-width="2"/>
+                <text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">N${idx+1}</text>
+              `).join('');
+            })()}
+          </svg>
+        `
+      }
+    };
+
+    const DEVICES_DATA = {
+      switch: {
+        title: 'Switch vs Hub ("Smart Postman vs Dumb Postman")',
+        rule: 'Place a Switch in EVERY building/block (or Hub, though CBSE prefers Switch).',
+        body: `
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--error)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-[var(--error)]">HUB (Dumb Multiport Repeater)</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Does NOT read MAC addresses -> <b>broadcasts</b> every packet to ALL ports!</li>
+                <li><b>Half-duplex</b> (single-lane: send OR receive at a time).</li>
+                <li><b>Shares bandwidth</b> among all PCs (slower).</li>
+                <li>Creates unnecessary traffic. Active hub amplifies; Passive passes as-is.</li>
+              </ul>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--success)] bg-[var(--background)] space-y-1">
+              <div class="font-bold text-[var(--success)]">SWITCH (Intelligent Network Device)</div>
+              <ul class="list-disc pl-4 space-y-0.5">
+                <li>Reads <b>MAC address</b> -> sends traffic ONLY to the intended port!</li>
+                <li><b>Full-duplex</b> (two-lane: send AND receive simultaneously).</li>
+                <li><b>Dedicated bandwidth</b> per connection (NO sharing!).</li>
+                <li>Segments network into subnets -> prevents traffic overloading.</li>
+              </ul>
+            </div>
+          </div>
+        `
+      },
+      repeater: {
+        title: 'Repeater (Signal Booster for > 100 m)',
+        rule: 'Place a Repeater whenever a wired Ethernet cable segment exceeds 100 meters!',
+        body: `<p class="text-xs leading-relaxed">Over distance, cable signals lose strength (<b>attenuation</b>). A <b>Repeater</b> amplifies/regenerates the weakened signal and rebroadcasts it cleanly. Two types: <b>Amplifier</b> (boosts signal + noise) vs <b>Signal Repeater</b> (collects packet &amp; retransmits fresh). <i>Case-Study Trap: Not needed if using Optical Fiber or if every cable segment is &le; 100 m!</i></p>`
+      },
+      modem: {
+        title: 'Modem (MOdulator-DEModulator) & RJ-45',
+        rule: 'Needed to connect a computer/network to Internet over telephone/cable lines.',
+        body: `
+          <div class="space-y-2 text-xs">
+            <p><b>Modem:</b> Converts <b>Digital &harr; Analog</b> signals so PC data can travel over analog telephone lines (uses AM, FM, or PM modulation). Comes as <b>Internal</b> or <b>External</b>.</p>
+            <p><b>RJ-45 (Registered Jack-45):</b> Standard <b>8-wire</b> Ethernet LAN connector (wider than <b>RJ-11</b> 4-wire telephone connector).</p>
+          </div>
+        `
+      },
+      nic: {
+        title: 'NIC / Ethernet Card & 48-Bit MAC Address',
+        rule: 'Unique physical hardware ID burned onto every NIC by the manufacturer.',
+        body: `
+          <div class="space-y-2 text-xs">
+            <p><b>NIC (Network Interface Card)</b> — also called <b>NIU</b> (Network Interface Unit) or <b>TAP</b> (Terminal Access Point). An <b>Ethernet Card</b> supports <b>RJ-45</b> (twisted pair), <b>BNC</b> (coaxial), and <b>AUI</b> (15-pin).</p>
+            <div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--background)] space-y-1">
+              <div class="font-bold">MAC Address Anatomy (6 Bytes = 48 Bits, Hexadecimal):</div>
+              <div class="mono text-sm font-bold"><span class="text-[var(--primary)]">10 : B5 : 03</span> : <span class="text-[var(--success)]">63 : 2E : FC</span></div>
+              <div class="text-[var(--muted-foreground)]">First 3 bytes (24 bits) = <b>Manufacturer-ID</b> (assigned by IEEE) &nbsp;|&nbsp; Last 3 bytes (24 bits) = <b>Card-No</b> (assigned by manufacturer). Permanent!</div>
+            </div>
+          </div>
+        `
+      },
+      router: {
+        title: 'Bridge vs Router vs Gateway (The #1 Conceptual Trap!)',
+        rule: 'Bridge = Same protocol (MAC) | Router = Routes across networks (IP) | Gateway = Dissimilar protocols!',
+        body: htmlTable(
+          ['Device', 'Connects What?', 'Address Used', 'Exam Trigger Phrase'],
+          [
+            ['<b>Bridge</b>', 'Two LAN segments using the <b>SAME</b> protocol', 'Physical (<b>MAC</b>)', '"Link two LANs / filter traffic between segments with same protocol"'],
+            ['<b>Router</b>', 'Different networks; can handle <b>different protocols</b> &amp; pick best route', 'Logical (<b>IP</b>) + Routing Table', '"Connect campus to Internet / WAN / share broadband / forward packets"'],
+            ['<b>Gateway</b>', '<b>Completely DISSIMILAR</b> networks / different architectures', 'Multi-layer translation', '"Connect dissimilar networks / acts as proxy server &amp; firewall entrance"']
+          ]
+        )
+      }
+    };
+
+    function renderTopoTab() {
+      const t = TOPO_DATA[state.topology];
+      const d = DEVICES_DATA[state.device];
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Part A: Interactive Network Topologies Explorer (Book p. 407–412)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Pattern of interconnection of nodes. Select any topology to view diagram, link count &amp; CBSE rules:</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${pillBtn(state.topology === 'star', 'Star', "state.topology='star'; render();")}
+              ${pillBtn(state.topology === 'bus',  'Bus / Linear', "state.topology='bus'; render();")}
+              ${pillBtn(state.topology === 'ring', 'Ring', "state.topology='ring'; render();")}
+              ${pillBtn(state.topology === 'tree', 'Tree (Hybrid)', "state.topology='tree'; render();")}
+              ${pillBtn(state.topology === 'mesh', 'Mesh / Full', "state.topology='mesh'; render();")}
+            </div>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-4 items-center">
+            <div class="rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">${t.svg}</div>
+            <div class="space-y-2 text-xs">
+              <div class="text-sm font-bold text-[var(--primary)]">${t.name}</div>
+              <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><b>Cabling:</b> <span class="mono">${t.links}</span></div>
+              <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><b class="text-[var(--success)]">Advantages:</b> ${t.pros}</div>
+              <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]"><b class="text-[var(--error)]">Disadvantages:</b> ${t.cons}</div>
+              <div class="p-2 rounded border border-[var(--primary)] bg-[var(--accent)]"><b>CBSE Exam Tip:</b> ${t.when}</div>
+            </div>
+          </div>
+        </section>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Part B: Network Hardware &amp; Devices Decoder (Book p. 412–419)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Master these 5 device groups to never lose a 1-mark or case-study mark:</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${pillBtn(state.device === 'switch',   'Hub vs Switch', "state.device='switch'; render();")}
+              ${pillBtn(state.device === 'repeater', 'Repeater (>100m)', "state.device='repeater'; render();")}
+              ${pillBtn(state.device === 'modem',    'Modem & RJ-45', "state.device='modem'; render();")}
+              ${pillBtn(state.device === 'nic',      'NIC & MAC (48-bit)', "state.device='nic'; render();")}
+              ${pillBtn(state.device === 'router',   'Bridge / Router / Gateway', "state.device='router'; render();")}
+            </div>
+          </div>
+
+          <div class="p-3 rounded-xl border border-[var(--border)] bg-[var(--background)] space-y-2">
+            <div class="flex flex-wrap items-center justify-between gap-2 border-b border-[var(--card-border)] pb-2">
+              <span class="text-sm font-bold">${d.title}</span>
+              <span class="px-2 py-0.5 rounded bg-[var(--accent)] text-xs font-semibold">${d.rule}</span>
+            </div>
+            ${d.body}
+          </div>
+
+          <!-- IPv4 vs MAC Quick Comparison -->
+          <div>
+            <div class="font-bold text-xs mb-1.5">IP Address vs MAC Address (Guaranteed 1–2M CBSE Question!)</div>
+            ${htmlTable(
+              ['Feature', 'IP Address (IPv4 / IPv6)', 'MAC Address (Media Access Control)'],
+              [
+                ['Nature &amp; Layer', '<b>Logical</b> address assigned by network/ISP (changes if you move!)', '<b>Physical</b> address burned onto NIC hardware (permanent!)'],
+                ['Size &amp; Format', 'IPv4 = <b>32-bit</b> dotted decimal (<span class="mono">192.168.1.5</span>); IPv6 = 128-bit hex', '<b>48-bit (6 bytes)</b> hex with colons (<span class="mono">10:B5:03:63:2E:FC</span>)'],
+                ['Purpose', 'Global routing across networks / Internet', 'Unique local device identification inside a LAN']
+              ]
+            )}
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 3: 5-MARK CASE STUDY SIMULATOR
+    // =========================================================================
+    const CASE_STUDIES = {
+      lantaastic: {
+        title: '1. Lantaastic Corporation (Sumita Arora Book p. 421 Example 10.1)',
+        subtitle: '5 buildings on campus. Compare Star from Server (190m) vs Book Path (155m) vs True Minimum Spanning Tree (145m)!',
+        nodes: {
+          Pro:      { x: 75,  y: 95,  pcs: 55  },
+          Greycell: { x: 245, y: 75,  pcs: 185 },
+          Wizard:   { x: 425, y: 75,  pcs: 60  },
+          Robo:     { x: 290, y: 235, pcs: 55  },
+          Master:   { x: 475, y: 225, pcs: 70  }
+        },
+        edges: [
+          { a: 'Pro', b: 'Greycell', d: 50 },
+          { a: 'Greycell', b: 'Wizard', d: 30 },
+          { a: 'Wizard', b: 'Master', d: 35 },
+          { a: 'Greycell', b: 'Robo', d: 45 },
+          { a: 'Wizard', b: 'Robo', d: 30 },
+          { a: 'Robo', b: 'Master', d: 40 },
+          { a: 'Greycell', b: 'Master', d: 65 },
+          { a: 'Pro', b: 'Robo', d: 120 }
+        ],
+        starEdges: [['Pro','Greycell'],['Greycell','Wizard'],['Greycell','Robo'],['Greycell','Master']],
+        mstEdges:  [['Pro','Greycell'],['Greycell','Wizard'],['Wizard','Robo'],['Wizard','Master']],
+        server: 'Greycell',
+        cableNote: 'Twisted Pair (UTP) or Thicknet Coax (book says Thicknet Coax up to 500m; modern CBSE prefers Optical Fiber for high speed or Ethernet CAT6 for budget since all links <= 50m).',
+        extraQ: 'Q(d) Minimize traffic between segments without broadcasting? -> Bridge (or Switch), because it inspects destination MAC address instead of broadcasting.'
+      },
+      bookq7: {
+        title: '2. 4-Building Layout (Sumita Arora Book p. 420 Q7 + Typo Fixed!)',
+        subtitle: 'Warning: Printed book p.420 Q7 had typos ("Building 1 & Building 4" for 150m when diagram shows Building 1-3 = 150m, and listed Building 2 twice!). Here is the TRUE clean solution:',
+        nodes: {
+          Building1: { x: 100, y: 210, pcs: 10 },
+          Building2: { x: 260, y: 75,  pcs: 30 },
+          Building4: { x: 440, y: 75,  pcs: 2  },
+          Building3: { x: 380, y: 210, pcs: 15 }
+        },
+        edges: [
+          { a: 'Building1', b: 'Building2', d: 70 },
+          { a: 'Building2', b: 'Building4', d: 35 },
+          { a: 'Building1', b: 'Building3', d: 150 },
+          { a: 'Building2', b: 'Building3', d: 85 }
+        ],
+        starEdges: [['Building2','Building1'],['Building2','Building4'],['Building2','Building3']],
+        mstEdges:  [['Building1','Building2'],['Building2','Building4'],['Building1','Building3']],
+        server: 'Building2',
+        cableNote: 'Ethernet CAT6 for short links; Optical Fiber if connecting Building 1-3 (150m) without repeater.',
+        extraQ: 'Repeater Rule: In the MST layout (using Building 1-3 = 150m), Repeater is needed between Building 1 and Building 3 (>100m)! Switch/Hub in Buildings 1, 2, 3 (Building 4 has only 2 PCs so direct link or mini-switch works).'
+      },
+      knowledge: {
+        title: '3. Knowledge Supplement Organisation (Mangalore Campus — Classic PYQ)',
+        subtitle: '4 Blocks (Alpha, Beta, Gamma, Lambda) — quintessential 5-mark CBSE case study!',
+        nodes: {
+          Alpha:  { x: 105, y: 80,  pcs: 25  },
+          Beta:   { x: 280, y: 65,  pcs: 50  },
+          Gamma:  { x: 450, y: 120, pcs: 125 },
+          Lambda: { x: 215, y: 225, pcs: 10  }
+        },
+        edges: [
+          { a: 'Alpha', b: 'Beta',   d: 50  },
+          { a: 'Beta',  b: 'Gamma',  d: 65  },
+          { a: 'Alpha', b: 'Gamma',  d: 140 },
+          { a: 'Gamma', b: 'Lambda', d: 80  },
+          { a: 'Beta',  b: 'Lambda', d: 115 },
+          { a: 'Alpha', b: 'Lambda', d: 170 }
+        ],
+        starEdges: [['Gamma','Alpha'],['Gamma','Beta'],['Gamma','Lambda']],
+        mstEdges:  [['Alpha','Beta'],['Beta','Gamma'],['Gamma','Lambda']],
+        server: 'Gamma',
+        cableNote: 'Optical Fiber (high speed/secure) or Cat6 Ethernet (since MST links 50m, 65m, 80m are all <= 100m!).',
+        extraQ: 'Notice: Star layout has Gamma-Alpha = 140m (needs Repeater!), whereas MST layout (50+65+80 = 195m) has NO edge > 100m -> NO Repeater needed!'
+      },
+      workalot: {
+        title: '4. Workalot Consultants (Gurgaon Campus + Mumbai Head Office — PYQ)',
+        subtitle: 'Tests LAN vs WAN, Satellite/Optical Fiber remote link, and Modem/Router placement.',
+        nodes: {
+          Red:   { x: 105, y: 90,  pcs: 40  },
+          Blue:  { x: 280, y: 80,  pcs: 140 },
+          Green: { x: 445, y: 110, pcs: 60  },
+          Gold:  { x: 265, y: 225, pcs: 25  }
+        },
+        edges: [
+          { a: 'Red',  b: 'Blue',  d: 55  },
+          { a: 'Blue', b: 'Green', d: 125 },
+          { a: 'Blue', b: 'Gold',  d: 75  },
+          { a: 'Red',  b: 'Gold',  d: 90  },
+          { a: 'Green',b: 'Gold',  d: 85  }
+        ],
+        starEdges: [['Blue','Red'],['Blue','Green'],['Blue','Gold']],
+        mstEdges:  [['Blue','Red'],['Blue','Gold'],['Gold','Green']],
+        server: 'Blue',
+        cableNote: 'Within Gurgaon campus: LAN (Cat6/Optical Fiber). Gurgaon to Mumbai Head Office: WAN via Satellite (wireless) or Leased Optical Fiber + Router!',
+        extraQ: 'Watch out: Star has Blue-Green = 125m (needs Repeater!). MST uses Blue-Red (55m) + Blue-Gold (75m) + Gold-Green (85m) = 215m (NO Repeater needed!).'
+      }
+    };
+
+    function edgeHit(e, pair) {
+      return (e.a === pair[0] && e.b === pair[1]) || (e.a === pair[1] && e.b === pair[0]);
+    }
+
+    function renderCaseStudyTab() {
+      const cs = CASE_STUDIES[state.caseId];
+      const activePairs = state.caseLayout === 'star' ? cs.starEdges : cs.mstEdges;
+      const activeEdges = cs.edges.filter(e => activePairs.some(p => edgeHit(e, p)));
+      const totalCable = activeEdges.reduce((s, e) => s + e.d, 0);
+      const repeaters = activeEdges.filter(e => e.d > 100);
+
+      const decoderRows = [
+        ['"Where to place the Server?"', `Pick block with <b>MAXIMUM computers</b> (${cs.server}). Justification: <i>80-20 rule — keeps 80% traffic local, cuts backbone congestion.</i>`],
+        ['"Draw the cable layout"', 'Two valid options: <b>MST (Shortest total cable)</b> OR <b>Star from Server</b>. Label distances on your diagram!'],
+        ['"Where to place Switch / Hub?"', '<b>Inside EVERY building/wing</b> (to connect local computers inside that block into a LAN).'],
+        ['"Where to place Repeater?"', 'ONLY on a drawn cable edge whose length <b>exceeds 100 meters</b> (regenerates weak signal). If all drawn edges &le; 100m, write <i>"No repeater required"</i>!'],
+        ['"Best cable between campus buildings?"', 'For high speed &amp; long range: <b>Optical Fiber</b>. For short low-cost LAN (&le;100m): <b>Twisted Pair (Ethernet Cat5/Cat6)</b>.'],
+        ['"Connect campus to another city/country?"', 'Network = <b>WAN</b>. Device = <b>Router</b> (or Modem/Gateway). Wireless medium = <b>Satellite</b> (or Radio waves in hilly terrain).']
+      ];
+
+      return `
+        <!-- 5-Mark Phrase-to-Answer Rules -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">The 6 Golden CBSE Rules for 5/5 Marks on ANY Network Case Study</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--success)] text-white text-xs font-bold">Guaranteed 5 Marks</span>
+          </div>
+          ${htmlTable(['Exam Question Clue', 'Exact CBSE Marking-Scheme Answer &amp; 1-Line Reason'], decoderRows)}
+        </section>
+
+        <!-- Interactive Simulator -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-4 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Interactive 5-Mark Case Study Campus Playground</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Pick a real textbook/CBSE case study and toggle between Star vs Shortest Cable (MST):</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${pillBtn(state.caseLayout === 'mst',  'Shortest Cable (MST)', "state.caseLayout='mst'; render();")}
+              ${pillBtn(state.caseLayout === 'star', 'Star from Server',     "state.caseLayout='star'; render();")}
+            </div>
+          </div>
+
+          <div class="flex flex-wrap gap-1.5 no-print">
+            ${Object.entries(CASE_STUDIES).map(([id, item]) => pillBtn(state.caseId === id, item.title.split('(')[0].trim(), `state.caseId='${id}'; render();`)).join('')}
+          </div>
+
+          <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] text-xs">
+            <div class="font-bold text-sm">${cs.title}</div>
+            <div class="text-[var(--muted-foreground)] mt-0.5">${cs.subtitle}</div>
+          </div>
+
+          <div class="grid grid-cols-1 lg:grid-cols-3 gap-4 items-start">
+            <div class="lg:col-span-2 rounded-xl border border-[var(--border)] bg-[var(--background)] p-3">
+              <svg viewBox="0 0 560 290" class="w-full h-auto">
+                ${cs.edges.map(e => {
+                  const n1 = cs.nodes[e.a], n2 = cs.nodes[e.b];
+                  const on = activePairs.some(p => edgeHit(e, p));
+                  const needsRep = on && e.d > 100;
+                  const mx = (n1.x + n2.x) / 2, my = (n1.y + n2.y) / 2;
+                  return `
+                    <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}"
+                      stroke="${needsRep ? 'var(--warning)' : on ? 'var(--primary)' : 'var(--border)'}"
+                      stroke-width="${on ? 3.5 : 1.2}"
+                      stroke-dasharray="${on ? '' : '4 4'}"
+                      opacity="${on ? 1 : 0.45}" />
+                    <rect x="${mx - 22}" y="${my - 10}" width="44" height="20" rx="4"
+                      fill="var(--card)" stroke="${needsRep ? 'var(--warning)' : on ? 'var(--primary)' : 'var(--border)'}" />
+                    <text x="${mx}" y="${my + 4}" text-anchor="middle" font-size="10" font-weight="${on ? '700' : '400'}"
+                      fill="${needsRep ? 'var(--warning)' : on ? 'var(--primary)' : 'var(--muted-foreground)'}">${e.d}m${needsRep ? '!' : ''}</text>
+                  `;
+                }).join('')}
+                ${Object.entries(cs.nodes).map(([name, n]) => {
+                  const isSrv = name === cs.server;
+                  return `
+                    <rect x="${n.x - 45}" y="${n.y - 26}" width="90" height="52" rx="8"
+                      fill="${isSrv ? 'var(--accent)' : 'var(--card)'}"
+                      stroke="${isSrv ? 'var(--primary)' : 'var(--border)'}"
+                      stroke-width="${isSrv ? 2.5 : 1.5}" />
+                    <text x="${n.x}" y="${n.y - 5}" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">${name}</text>
+                    <text x="${n.x}" y="${n.y + 10}" text-anchor="middle" font-size="10" fill="var(--muted-foreground)">[${n.pcs} PCs]</text>
+                    <text x="${n.x}" y="${n.y + 22}" text-anchor="middle" font-size="9" font-weight="700" fill="${isSrv ? 'var(--primary)' : 'var(--success)'}">${isSrv ? 'SERVER + SWITCH' : '+ SWITCH'}</text>
+                  `;
+                }).join('')}
+              </svg>
+            </div>
+
+            <div class="space-y-2 text-xs">
+              <div class="p-3 rounded-lg border border-[var(--primary)] bg-[var(--background)] space-y-1">
+                <div class="font-bold text-[var(--primary)]">Total Cable Length (${state.caseLayout.toUpperCase()})</div>
+                <div class="text-lg font-bold mono">${totalCable} meters</div>
+                <div class="text-[var(--muted-foreground)]">${activeEdges.map(e => `${e.a}-${e.b} (${e.d}m)`).join(' + ')}</div>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+                <div class="font-bold">1. Server Placement:</div>
+                <div><b class="text-[var(--primary)]">${cs.server}</b> (${cs.nodes[cs.server].pcs} computers = max, 80:20 rule).</div>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+                <div class="font-bold">2. Repeater Check (&gt; 100 m):</div>
+                <div class="${repeaters.length ? 'text-[var(--warning)] font-bold' : 'text-[var(--success)] font-bold'}">
+                  ${repeaters.length ? `REQUIRED on: ${repeaters.map(r => `${r.a}-${r.b} (${r.d}m)`).join(', ')}` : 'No Repeater needed (all active cables <= 100m)!'}
+                </div>
+              </div>
+              <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1">
+                <div class="font-bold">3. Cable &amp; Extra Note:</div>
+                <div class="text-[var(--muted-foreground)]">${cs.cableNote}</div>
+                <div class="pt-1 font-medium text-[var(--foreground)]">${cs.extraQ}</div>
+              </div>
+            </div>
+          </div>
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 4: PROTOCOLS, WIRELESS/MOBILE, WEB & SECURITY (10.10–10.15)
+    // =========================================================================
+    const PROTOCOLS = [
+      { cat: 'web',   name: 'HTTP',   full: 'HyperText Transfer Protocol', rule: 'Transfers hypertext/webpages on WWW. Stateless. Plain text (Port 80). Uses URI/URL/URN & MIME.' },
+      { cat: 'web',   name: 'HTTPS',  full: 'HyperText Transfer Protocol Secure', rule: 'Encrypted HTTP using SSL/TLS + Digital Certificates (Port 443). Mandatory for banking/passwords!' },
+      { cat: 'file',  name: 'FTP',    full: 'File Transfer Protocol', rule: 'Uploads/downloads ASCII or binary files reliably between client and server across Internet.' },
+      { cat: 'core',  name: 'TCP/IP', full: 'Transmission Control Protocol / Internet Protocol', rule: '4-layer Internet suite. TCP splits/reassembles packets & retransmits lost ones; IP addresses & routes datagrams.' },
+      { cat: 'dial',  name: 'SLIP',   full: 'Serial Line Internet Protocol', rule: 'Older dial-up IP framing; NO dynamic IP assignment, NO link testing, NO multiplexing.' },
+      { cat: 'dial',  name: 'PPP',    full: 'Point-to-Point Protocol', rule: 'Modern standard for IP packets over serial/dial-up/ISDN links. Uses LCP (link setup) + NCP + IPCP.' },
+      { cat: 'email', name: 'SMTP',   full: 'Simple Mail Transfer Protocol', rule: 'ONLY for SENDING emails from client/MTA to recipient mail server (never receiving!).' },
+      { cat: 'email', name: 'POP3',   full: 'Post Office Protocol Version 3', rule: 'DOWNLOADS all emails to user PC (often deleting from server) so user can read offline.' },
+      { cat: 'email', name: 'IMAP',   full: 'Internet Message Access Protocol', rule: 'KEEPS emails on server & syncs folders; downloads only requested message -> great for slow links & multiple devices.' },
+      { cat: 'file',  name: 'Telnet', full: 'Teletype Network (Remote Login)', rule: 'Logs into a remote computer with a character-based terminal (default terminal vt100, Port 23).' },
+      { cat: 'voice', name: 'VoIP',   full: 'Voice over Internet Protocol', rule: 'Compresses voice into IP data packets to make phone/voice calls over Internet instead of PSTN.' },
+      { cat: 'voice', name: 'IRC',    full: 'Internet Relay Chat', rule: 'Text-based real-time chat protocol across rooms/channels on interconnected servers.' },
+      { cat: 'voice', name: 'H.323 / SIP', full: 'ITU-T H.323 & Session Initiation Protocol', rule: 'Video-conferencing & VoIP call signaling protocols (SIP is text-based like HTTP and largely replaced H.323).' }
+    ];
+
+    function renderProtocolsTab() {
+      const pf = PROTOCOLS.filter(p => state.protoFilter === 'all' || p.cat === state.protoFilter);
+
+      return `
+        <!-- Protocols Decoder -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Part A: Network Protocols Cheat Table (Book p. 422–426, 433–438)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Filter by role so you never mix up SMTP vs POP3 vs IMAP or HTTP vs FTP vs Telnet:</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${pillBtn(state.protoFilter === 'all',   'All (13)',   "state.protoFilter='all'; render();")}
+              ${pillBtn(state.protoFilter === 'email', 'Email (3)',  "state.protoFilter='email'; render();")}
+              ${pillBtn(state.protoFilter === 'web',   'Web (2)',    "state.protoFilter='web'; render();")}
+              ${pillBtn(state.protoFilter === 'file',  'File/Remote (2)', "state.protoFilter='file'; render();")}
+              ${pillBtn(state.protoFilter === 'voice', 'Chat/Voice/Video (3)', "state.protoFilter='voice'; render();")}
+              ${pillBtn(state.protoFilter === 'dial',  'Dial-Up (2)',"state.protoFilter='dial'; render();")}
+            </div>
+          </div>
+          ${htmlTable(
+            ['Protocol', 'Full Form', 'Exact CBSE Exam Function &amp; Traps'],
+            pf.map(p => [`<span class="mono font-bold text-[var(--primary)]">${p.name}</span>`, p.full, p.rule])
+          )}
+        </section>
+
+        <!-- Wireless & Mobile Technologies -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <h2 class="text-base font-bold">Part B: Wireless &amp; Mobile Computing (Book p. 426–436)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">GSM vs CDMA vs WLL vs GPRS</div>
+              <p><b>GSM (Global System for Mobile):</b> Narrowband <b>TDMA</b> (8 calls on 1 frequency via time slots), uses <b>SIM</b> (Subscriber Identity Module).</p>
+              <p><b>CDMA (Code-Division Multiple Access):</b> Spread-spectrum — all users share full spectrum simultaneously using unique spreading codes.</p>
+              <p><b>WLL (Wireless in Local Loop):</b> Connects homes to PSTN telephone network using radio/microwave instead of copper wire.</p>
+              <p><b>GPRS (General Packet Radio Service):</b> 2.5G always-on packet data (56–110 kbps); billed by <b>data volume</b>, not time.</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">1G to 5G + Wi-Fi vs WiMax</div>
+              <p><b>1G:</b> Analog voice (Circuit, 2 kbps) &rarr; <b>2G:</b> Digital voice/SMS (14–16 kbps) &rarr; <b>3G:</b> Packet audio/video/data (384 kbps–2 Mbps) &rarr; <b>4G:</b> <b>MAGIC</b> all-IP LTE/WiMax (100–200 Mbps / 1 Gbps) &rarr; <b>5G:</b> &gt;1 Gbps (up to 100 Gbps).</p>
+              <p><b>Wi-Fi vs WiMax:</b> <b>Wi-Fi</b> covers <b>100–300 ft (30–100 m)</b> (Hotspot/home); <b>WiMax (802.16)</b> uses a tower to cover <b>up to 50 km (fixed) / 5–15 km (mobile)</b>!</p>
+              <p><b>SMS:</b> Delivered via <b>SMSC</b> (Short Message Service Center) + <b>HLR</b> (Home Location Register).</p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Web, URL, DNS, HTML vs XML, Scripting -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <h2 class="text-base font-bold">Part C: Web Terms, HTML vs XML &amp; Scripting (Book p. 436–446)</h2>
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">URL, DNS, Hosting &amp; Web 2.0</div>
+              <p><b>URL (Uniform Resource Locator):</b> <span class="mono">protocol://server_address/path</span> (e.g., <span class="mono">https://www.cbse.gov.in/index.html</span>).</p>
+              <p><b>DNS (Domain Name System):</b> Translates human domain names (<span class="mono">.com .edu .gov .mil .net .org .biz .tv</span> + country <span class="mono">.in .uk .au</span>) into numeric IP addresses.</p>
+              <p><b>Web Hosting:</b> <b>Free</b> (hobby), <b>Shared/Virtual</b> (own domain on shared server), <b>Dedicated</b> (whole server rented), <b>Co-location</b> (you own hardware, rent rack/power/net).</p>
+              <p><b>Web 2.0:</b> Interactive social web (blogs, wikis, YouTube, RSS). <b>Web Portal:</b> Gateway site hosting links to other services (Yahoo).</p>
+            </div>
+            <div class="p-3 rounded-lg border border-[var(--border)] bg-[var(--background)] space-y-1.5">
+              <div class="font-bold text-[var(--primary)]">HTML vs XML vs DHTML &amp; Scripting</div>
+              <p><b>HTML:</b> Fixed predefined tags for <b>displaying/laying out</b> webpages.</p>
+              <p><b>XML (eXtensible Markup Language):</b> Meta-language with <b>user-defined tags</b> to store &amp; <b>transport structured data</b>.</p>
+              <p><b>DHTML:</b> HTML + CSS + Scripts so page animates/updates client-side without server reload.</p>
+              <p><b>Client-Side Script</b> (JavaScript, VBScript): Runs in browser, fast UI, browser-dependent, NO DB access. <b>Server-Side Script</b> (PHP, ASP, JSP, Perl): Runs on server, accesses DBs, browser-independent. <i>(Warning: Book p.445 had a typo listing PHP under client-side; p.446 correctly lists PHP under server-side!)</i></p>
+            </div>
+          </div>
+        </section>
+
+        <!-- Network Security Completion (10.13-10.15) -->
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <h2 class="text-base font-bold">Part D: Network Security, Malware &amp; Cookies (10.13–10.15 Complete!)</h2>
+            <span class="px-2 py-0.5 rounded bg-[var(--warning)] text-white text-xs font-bold">Includes p.446+ Security Topics</span>
+          </div>
+          ${htmlTable(
+            ['Term', 'What It Is (Simple Intuition)', 'Crucial CBSE Trap / Difference'],
+            [
+              ['<b>Firewall</b>', 'Hardware or software barrier that monitors &amp; filters incoming/outgoing traffic by security rules.', 'Protects from unauthorized external access, NOT from internal misuse or user-downloaded malware.'],
+              ['<b>Cookies</b>', 'Small text files saved by a website in your browser to remember login state, cart &amp; preferences.', '<b>Cookies are NOT viruses/programs!</b> They only raise privacy concerns if tracked.'],
+              ['<b>Hacker vs Cracker</b>', '<b>Hacker:</b> Skilled enthusiast / ethical (white-hat) tester who finds flaws to fix them.', '<b>Cracker:</b> Malicious criminal (black-hat) who breaks passwords/systems to steal or destroy data.'],
+              ['<b>Virus</b>', 'Malicious program that attaches itself to a <b>host file</b> and spreads when user runs/shares it.', 'Needs a host program AND human action to spread (unlike a Worm!).'],
+              ['<b>Worm</b>', 'Standalone self-replicating malware that spreads automatically across networks.', 'Needs <b>NO host file</b> and <b>NO human action</b>; eats network bandwidth!'],
+              ['<b>Trojan Horse</b>', 'Malware disguised as a useful/legitimate app or game that opens a hidden backdoor.', 'Does NOT self-replicate like a virus/worm; tricks user into installing it.'],
+              ['<b>Spam / Phishing / Spyware</b>', '<b>Spam:</b> Unsolicited bulk junk mail. <b>Phishing:</b> Fake bank/login page stealing credentials. <b>Spyware:</b> Secretly tracks keystrokes/activity.', 'Use HTTPS (SSL/TLS), Digital Signatures, and IT Act 2000 (India Cyber Law) to prevent/prosecute cyber crime.']
+            ]
+          )}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 5: HARD BOOK & PYQ QUESTIONS (ONE QUESTION PER CARD)
+    // =========================================================================
+    const HARD_QS = [
+      {
+        id: 'hq1', topic: 'case', type: '5M Case Study PYQ',
+        prompt: 'A campus has 4 blocks: Admin (25 PCs), HR (45 PCs), IT (130 PCs), Sales (20 PCs). Distances: Admin-HR 40m, HR-IT 55m, IT-Sales 130m, Admin-IT 95m, HR-Sales 80m. Answer: (a) Server block? (b) Shortest cable layout? (c) Switch placement? (d) Repeater placement? (e) Connect to London HQ?',
+        hint: 'Check max computers for server, Kruskal/MST for shortest layout, >100m on ONLY your chosen edges for repeater!',
+        decoder: [
+          ['Maximum computers?', 'IT block (130 PCs) -> Server here (80:20 rule)'],
+          ['Shortest cable layout?', 'Admin-HR (40) + HR-IT (55) + HR-Sales (80) = 175 m!'],
+          ['Repeater?', 'Active edges are 40m, 55m, 80m -> ALL <= 100m -> NO Repeater!'],
+          ['London HQ link?', 'WAN via Satellite / Leased Optical Fiber + Router']
+        ],
+        answer: '(a) <b>IT Block</b> (130 PCs = maximum; 80:20 rule minimizes traffic).<br>(b) <b>MST Layout:</b> Admin &mdash;40m&mdash; HR &mdash;55m&mdash; IT &mdash;&mdash; (and HR &mdash;80m&mdash; Sales), total = <b>175 m</b>.<br>(c) <b>Switch</b> inside <b>every block</b> (Admin, HR, IT, Sales) to interconnect local PCs.<br>(d) <b>No repeater required</b> in this layout because every active link (&le;80m) is under 100m! <i>(Note: If you drew Star from IT directly to Sales=130m, then a Repeater IS needed between IT &amp; Sales!)</i><br>(e) <b>WAN</b> using <b>Satellite communication</b> (or Optical Fiber) with a <b>Router/Gateway</b>.'
+      },
+      {
+        id: 'hq2', topic: 'devices', type: '2M CBSE PYQ',
+        prompt: 'Why is a Switch called an "intelligent hub"? State two differences between a Hub and a Switch.',
+        hint: 'Think of the postman analogy (broadcasting vs MAC lookup) and full-duplex vs half-duplex.',
+        decoder: [
+          ['"Intelligent"?', 'Reads destination MAC address & sends only to target port'],
+          ['Hub behavior?', 'Broadcasts to ALL ports, shares bandwidth, half-duplex'],
+          ['Switch behavior?', 'Unicast to target port, full bandwidth, full-duplex']
+        ],
+        answer: 'A Switch checks the destination <b>MAC address</b> and forwards packets ONLY to the intended recipient port (no broadcasting), earning the name "intelligent hub".<br>1. <b>Traffic:</b> Hub broadcasts to all ports (unnecessary traffic); Switch sends only to destination port.<br>2. <b>Bandwidth &amp; Mode:</b> Hub is half-duplex and shares bandwidth; Switch is full-duplex and gives dedicated bandwidth per connection.'
+      },
+      {
+        id: 'hq3', topic: 'devices', type: '2M Tricky PYQ',
+        prompt: 'Differentiate between a Bridge, a Router, and a Gateway.',
+        hint: 'Match Protocol similarity (Same vs Different vs Dissimilar) and Address type (MAC vs IP).',
+        decoder: [
+          ['Same protocol LANs?', 'Bridge (uses physical/MAC address)'],
+          ['Routing across networks?', 'Router (uses logical/IP address + routing table)'],
+          ['Completely dissimilar networks?', 'Gateway (protocol conversion + proxy/firewall)']
+        ],
+        answer: '<b>Bridge:</b> Connects two LAN segments running the <b>same protocol</b> using <b>MAC addresses</b>.<br><b>Router:</b> Connects multiple networks (even with different protocols), chooses best path using <b>IP addresses</b> and a routing table.<br><b>Gateway:</b> Entrance node connecting <b>completely dissimilar networks</b>/architectures; often acts as proxy/firewall.'
+      },
+      {
+        id: 'hq4', topic: 'protocols', type: '2M Email Trap PYQ',
+        prompt: 'Riya sends an email from Gmail, and Aarav reads it offline on Outlook without keeping copies on the server. Name the protocol used by (i) Riya to send, and (ii) Aarav to download for offline reading. How does IMAP differ?',
+        hint: 'Send = SMTP. Download & read offline = POP3. Keep on server & sync = IMAP.',
+        decoder: [
+          ['Send email?', 'SMTP (send only!)'],
+          ['Download for offline reading?', 'POP3'],
+          ['Keep & manage folders on server?', 'IMAP (good for slow connections)']
+        ],
+        answer: '(i) <b>SMTP</b> (Simple Mail Transfer Protocol) sends the email.<br>(ii) <b>POP3</b> (Post Office Protocol 3) downloads messages to the local PC for offline reading.<br><b>IMAP vs POP3:</b> IMAP holds emails on the server and downloads only the specific message when opened (ideal for slow connections and multi-device sync).'
+      },
+      {
+        id: 'hq5', topic: 'media', type: '2M Media Case Trap',
+        prompt: 'A company in a hilly area wants an inexpensive wireless connection that can pass through walls and connect mobile delivery vans within 10 miles. Which medium should they pick and why NOT Infrared or Microwave?',
+        hint: 'Penetrates walls + omnidirectional + mobility = Radio waves!',
+        decoder: [
+          ['Passes through walls + mobile?', 'Radio Waves (omnidirectional)'],
+          ['Why NOT Infrared?', 'Cannot penetrate solid walls!'],
+          ['Why NOT Microwave?', 'Needs strict straight line-of-sight dishes (blocked by hills/walls)!']
+        ],
+        answer: 'Choose <b>Radio Waves</b> because they are omnidirectional, provide mobility, and can penetrate walls/obstacles.<br>- <b>Infrared</b> fails because it cannot penetrate solid walls.<br>- <b>Microwave</b> fails because it requires unobstructed line-of-sight between high towers.'
+      },
+      {
+        id: 'hq6', topic: 'media', type: '1–2M Trap PYQ',
+        prompt: 'Identify the following: (a) 48-bit physical address on NIC, (b) 32-bit logical address, (c) Connector with 8 wires for Ethernet, (d) Phenomenon reduced by twisting UTP wire pairs.',
+        hint: 'Check Book p. 401, 413, 414!',
+        decoder: [
+          ['48-bit physical address?', 'MAC Address (6 bytes)'],
+          ['32-bit logical address?', 'IPv4 Address'],
+          ['8-wire Ethernet plug?', 'RJ-45 (not RJ-11!)'],
+          ['Reduced by twisting?', 'Crosstalk (signal bleeding)']
+        ],
+        answer: '(a) <b>MAC Address</b> (6 bytes = 48 bits)<br>(b) <b>IPv4 Address</b><br>(c) <b>RJ-45</b> (Registered Jack-45)<br>(d) <b>Crosstalk</b> (bleeding of signal from one wire to an adjacent wire).'
+      },
+      {
+        id: 'hq7', topic: 'media', type: '2M Switching PYQ',
+        prompt: 'Why is Packet Switching faster and more efficient than Message Switching for the Internet?',
+        hint: 'Compare block size limit AND where intermediate nodes buffer data (RAM vs Disk)!',
+        decoder: [
+          ['Message Switching buffer?', 'Whole message stored on DISK (slow!)'],
+          ['Packet Switching buffer?', 'Fixed-size packets stored in MAIN MEMORY / RAM (fast!)'],
+          ['Block size?', 'Message = unlimited; Packet = fixed tight upper limit']
+        ],
+        answer: '1. <b>Memory vs Disk:</b> Packet switching stores fixed-size packets in <b>main memory (RAM)</b>, whereas message switching stores the entire message on <b>hard disk</b> — slashing access time.<br>2. <b>Pipelining &amp; Sharing:</b> Packets have a tight size limit and travel independently across free links simultaneously, boosting network throughput.'
+      },
+      {
+        id: 'hq8', topic: 'protocols', type: '1–2M Unit Trap',
+        prompt: 'How many bits per second is 64 kbps? Why does 1 KB equal 1024 Bytes while 1 kbps equals 1000 bits/sec? Also distinguish kbps from Kbps.',
+        hint: 'Book p. 399-400! Case of b/B and k=1000 vs K=1024!',
+        decoder: [
+          ['Data rate prefix (k, M, G)?', 'Powers of 1000 (64 kbps = 64,000 bps)'],
+          ['Storage prefix (KB, MB)?', 'Powers of 1024 (1 KB = 1024 Bytes)'],
+          ['small b vs Capital B?', 'kbps = kilobits/s; Kbps = KiloBytes/s']
+        ],
+        answer: '<b>64 kbps = 64,000 bits/sec.</b><br>- In data transmission rates, prefixes k/M/G/T mean powers of <b>1000</b>; in computer storage, they mean powers of <b>1024</b>.<br>- <b>kbps</b> (lowercase b) = thousand <i>bits</i> per second; <b>Kbps</b> (capital B) = thousand <i>Bytes</i> per second (8&times; bigger!).'
+      },
+      {
+        id: 'hq9', topic: 'protocols', type: '2M Web & Security',
+        prompt: 'Differentiate between HTTP and HTTPS. Which protocol should an e-commerce checkout page use and why?',
+        hint: 'SSL/TLS encryption + port 80 vs 443 + digital certificates.',
+        decoder: [
+          ['HTTP?', 'Plain text, Port 80, insecure'],
+          ['HTTPS?', 'Encrypted with SSL/TLS + Digital Certificate, Port 443'],
+          ['Checkout page?', 'HTTPS to protect passwords/card details']
+        ],
+        answer: '<b>HTTP</b> sends data in <b>plain text</b> over Port <b>80</b> (vulnerable to interception). <b>HTTPS</b> encrypts data using <b>SSL/TLS</b> and verifies server identity via Digital Certificates over Port <b>443</b>.<br>E-commerce sites MUST use <b>HTTPS</b> to protect sensitive payment/login credentials.'
+      },
+      {
+        id: 'hq10', topic: 'web', type: '2M Web PYQ',
+        prompt: 'Give two differences between HTML and XML. Also explain what DHTML is.',
+        hint: 'Fixed layout tags vs User-defined structured data tags!',
+        decoder: [
+          ['HTML purpose & tags?', 'Displays webpages; fixed predefined tag set'],
+          ['XML purpose & tags?', 'Stores/transports structured data; extensible user-defined tags'],
+          ['DHTML?', 'HTML + CSS + Client-side Scripts (changes page without reload)']
+        ],
+        answer: '1. <b>Purpose:</b> HTML focuses on <i>how data looks</i> (layout); XML focuses on <i>what data is</i> (storing &amp; transporting structured data).<br>2. <b>Tags:</b> HTML has fixed predefined tags; XML allows users to define custom tags (it is a meta-language).<br><b>DHTML (Dynamic HTML):</b> Combines HTML, style sheets (CSS), and scripts so a page updates interactively without contacting the server.'
+      },
+      {
+        id: 'hq11', topic: 'web', type: '2M Book Typo Alert!',
+        prompt: 'Differentiate between Client-Side Scripting and Server-Side Scripting with 2 examples of each. (Watch out for Sumita Arora p.445 typo!)',
+        hint: 'Where does the code execute? Browser vs Web Server. Can it access server databases?',
+        decoder: [
+          ['Client-Side?', 'Executes in browser (JavaScript, VBScript); browser-dependent, NO DB access'],
+          ['Server-Side?', 'Executes on server (PHP, ASP, JSP, Perl); browser-independent, accesses DBs'],
+          ['Book p.445 Typo?', 'p.445 wrongly wrote PHP under client-side; PHP is ALWAYS Server-Side (p.446)!']
+        ],
+        answer: '<b>Client-Side:</b> Downloaded &amp; executed by the user\'s browser (e.g., <b>JavaScript, VBScript</b>). Fast UI response, browser-dependent, cannot access server databases.<br><b>Server-Side:</b> Executed on the web server and sends result HTML (e.g., <b>PHP, ASP, JSP, Perl</b>). Browser-independent, handles logins &amp; databases. <i>(Never write PHP as client-side in the exam!)</i>'
+      },
+      {
+        id: 'hq12', topic: 'security', type: '2M Security Trap',
+        prompt: 'An office PC shows strange pop-ups after installing a "free video converter", while another PC slows down as a file duplicates across the LAN automatically without any user clicking it. Identify both malwares and clarify whether browser Cookies are malware.',
+        hint: 'Disguised useful app = Trojan Horse; auto-spreads over network = Worm; Cookies = harmless preference files.',
+        decoder: [
+          ['Disguised as useful app?', 'Trojan Horse (no self-replication)'],
+          ['Self-replicates automatically over LAN?', 'Worm (no host file/human needed)'],
+          ['Are Cookies malware?', 'NO — plain text files storing session/preferences']
+        ],
+        answer: '1. Fake video converter = <b>Trojan Horse</b> (disguised as useful software to open unauthorized access).<br>2. Self-replicating LAN threat = <b>Worm</b> (standalone program that spreads over networks without human action).<br>3. <b>Cookies are NOT malware/viruses</b> — they are harmless small text files stored by browsers to maintain session state/preferences.'
+      },
+      {
+        id: 'hq13', topic: 'protocols', type: '2M Mobile/Wireless',
+        prompt: 'How do GSM and CDMA differ? Which technology connects home phones wirelessly to the PSTN without copper wires?',
+        hint: 'TDMA time slots + SIM vs Spread-spectrum spreading code; Wireless in Local Loop!',
+        decoder: [
+          ['GSM?', 'Narrowband TDMA (time slots) + SIM card'],
+          ['CDMA?', 'Spread-spectrum with unique pseudo-random spreading codes'],
+          ['Wireless local phone?', 'WLL (Wireless in Local Loop)']
+        ],
+        answer: '<b>GSM</b> uses narrowband <b>TDMA</b> (splits frequency into time slots for 8 simultaneous calls) and requires a <b>SIM</b> card. <b>CDMA</b> uses <b>spread-spectrum</b> where all users share the full band using unique spreading codes.<br>Home wireless phone to PSTN = <b>WLL (Wireless in Local Loop)</b>.'
+      },
+      {
+        id: 'hq14', topic: 'protocols', type: '1–2M Dial-Up / Video',
+        prompt: 'Expand and differentiate: (a) PPP vs SLIP, and (b) VoIP vs SIP vs IRC.',
+        hint: 'Book p. 424–425 & 433–434!',
+        decoder: [
+          ['PPP vs SLIP?', 'PPP (LCP+NCP+IPCP) replaced older SLIP (no dynamic IP/multiplexing)'],
+          ['IRC?', 'Internet Relay Chat (text chat rooms)'],
+          ['VoIP &amp; SIP?', 'VoIP sends voice over IP; SIP sets up/terminates VoIP/video calls']
+        ],
+        answer: '(a) <b>SLIP (Serial Line Internet Protocol)</b> only encapsulates IP packets over dial-up with no dynamic IP or multiplexing. <b>PPP (Point-to-Point Protocol)</b> replaced it using LCP (link setup), NCP, and IPCP.<br>(b) <b>VoIP (Voice over IP)</b> transmits voice as IP packets; <b>SIP (Session Initiation Protocol)</b> initiates/manages VoIP &amp; video conferencing calls; <b>IRC (Internet Relay Chat)</b> is for real-time text chat rooms.'
+      }
+    ];
+
+    function renderHardTab() {
+      const filters = [
+        { id: 'all', label: 'All (14)' },
+        { id: 'case', label: '5M Case Studies' },
+        { id: 'devices', label: 'Devices & IP/MAC' },
+        { id: 'media', label: 'Media & Switching' },
+        { id: 'protocols', label: 'Protocols & Mobile' },
+        { id: 'web', label: 'Web & Typos' },
+        { id: 'security', label: 'Security & Malware' },
+      ];
+      const list = HARD_QS.filter(q => state.hardFilter === 'all' || q.topic === state.hardFilter);
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Hard Sumita Arora &amp; CBSE PYQ Questions (One Question Per Card)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">Try answering from the Hint first, then reveal the Phrase-to-Answer breakdown.</p>
+            </div>
+            <div class="flex gap-1.5 no-print">
+              <button onclick="HARD_QS.forEach(q=>state.hardRevealed[q.id]=true); render();" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs font-semibold cursor-pointer">Reveal All</button>
+              <button onclick="state.hardRevealed={}; state.hardHints={}; render();" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] text-xs cursor-pointer">Hide All</button>
+            </div>
+          </div>
+          <div class="flex flex-wrap gap-1.5 no-print">
+            ${filters.map(f => pillBtn(state.hardFilter === f.id, f.label, `state.hardFilter='${f.id}'; render();`)).join('')}
+          </div>
+        </section>
+
+        <div class="space-y-3">
+          ${list.map((q, qi) => `
+            <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 text-xs print-card">
+              <div class="flex flex-wrap items-center justify-between gap-2">
+                <span class="px-2 py-0.5 rounded font-bold bg-[var(--primary)] text-[var(--primary-foreground)]">${q.type}</span>
+                <div class="flex gap-2 no-print">
+                  <button onclick="state.hardHints['${q.id}']=!state.hardHints['${q.id}']; render();" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer font-medium">${state.hardHints[q.id] ? 'Hide Hint' : 'Hint'}</button>
+                  <button onclick="state.hardRevealed['${q.id}']=!state.hardRevealed['${q.id}']; render();" class="px-2.5 py-1 rounded bg-[var(--primary)] text-[var(--primary-foreground)] cursor-pointer font-semibold">${state.hardRevealed[q.id] ? 'Hide Solution' : 'Show Solution'}</button>
+                </div>
+              </div>
+              <div class="text-sm font-medium leading-relaxed">Q${qi + 1}. ${q.prompt}</div>
+              ${state.hardHints[q.id] ? `<div class="p-2.5 rounded-lg border border-[var(--warning)] bg-[var(--background)]"><b>Hint:</b> ${q.hint}</div>` : ''}
+              ${state.hardRevealed[q.id] ? `
+                <div class="space-y-2.5 pt-2 border-t border-[var(--card-border)]">
+                  <div>
+                    <div class="font-bold text-[var(--primary)] mb-1">1. Phrase-to-Answer Decoder:</div>
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-1.5">
+                      ${q.decoder.map(([p, m]) => `
+                        <div class="p-2 rounded border border-[var(--border)] bg-[var(--background)]">
+                          <span class="text-[var(--muted-foreground)]">${p}</span><br/>
+                          <span class="font-semibold text-[var(--foreground)]">&rarr; ${m}</span>
+                        </div>
+                      `).join('')}
+                    </div>
+                  </div>
+                  <div class="p-3 rounded-lg border border-[var(--success)] bg-[var(--background)] leading-relaxed">
+                    <div class="font-bold text-[var(--success)] mb-1">2. Exact CBSE Exam Answer:</div>
+                    ${q.answer}
+                  </div>
+                </div>
+              ` : ''}
+            </article>
+          `).join('')}
+        </div>
+      `;
+    }
+
+    // =========================================================================
+    // TAB 6: 25 EXAM TRAPS RAPID QUIZ & FULL FORMS MASTER LIST
+    // =========================================================================
+    const QUIZ = [
+      { q: 'Which was the world\'s first wide-area packet network (1969, US Defense)?', opts: ['NSFnet', 'ARPANET', 'InterSpace', 'Ethernet'], ans: 1, exp: 'ARPANET (Advanced Research Projects Agency NETwork) started in 1969; NSFnet came in mid-1980s.' },
+      { q: 'In a Peer-to-Peer (P2P) network, servers are called:', opts: ['Dedicated servers', 'Non-dedicated servers', 'File masters', 'Gateways'], ans: 1, exp: 'P2P nodes double as workstation and server (non-dedicated), up to ~10 PCs.' },
+      { q: 'Which switching technique stores packets in MAIN MEMORY (RAM) rather than disk?', opts: ['Circuit Switching', 'Message Switching', 'Packet Switching', 'Line Switching'], ans: 2, exp: 'Packet switching stores fixed-size packets in RAM for speed; Message switching stores entire messages on disk.' },
+      { q: 'How many bits per second is 10 kbps (note lowercase b)?', opts: ['10,240 bps', '80,000 bps', '10,000 bps', '81,920 bps'], ans: 2, exp: 'Data transfer rates use 1000 (not 1024!), and small b = bits. So 10 kbps = 10,000 bps.' },
+      { q: 'Which is 8 times faster: 10 Mbps or 10 mbps?', opts: ['10 mbps', '10 Mbps', 'Both are equal', 'Depends on OS'], ans: 1, exp: 'Capital B = Bytes (8 bits); lowercase b = bits. 10 Mbps = 80 mbps!' },
+      { q: 'Why are wires twisted around each other in a Twisted Pair cable?', opts: ['To increase weight', 'To reduce crosstalk & interference', 'To use light waves', 'To work without NIC'], ans: 1, exp: 'Twisting cancels out signal bleeding between wires, called Crosstalk.' },
+      { q: 'What is the maximum segment length of standard UTP / STP Ethernet cable without a repeater?', opts: ['50 m', '100 m', '185 m', '500 m'], ans: 1, exp: 'UTP/STP = 100 m; Thinnet Coax = 185 m; Thicknet Coax = 500 m.' },
+      { q: 'Which guided medium is completely immune to electromagnetic interference (EMI) and nearly impossible to tap?', opts: ['UTP CAT6', 'STP', 'Thicknet Coax', 'Optical Fiber'], ans: 3, exp: 'Optical Fiber carries modulated light pulses inside glass core/cladding, so EMI cannot touch it.' },
+      { q: 'Which wireless medium can penetrate solid walls AND offer omnidirectional mobility?', opts: ['Infrared', 'Laser', 'Radio Wave', 'Microwave'], ans: 2, exp: 'Radio waves penetrate walls and work in all directions. Infrared & Laser are blocked by walls.' },
+      { q: 'In a Bus topology, what device is attached at both ends of the main cable?', opts: ['Repeater', 'Router', 'Terminator', 'Bridge'], ans: 2, exp: 'Terminators absorb signals at both ends of a Bus/Tree backbone so signals do not bounce back.' },
+      { q: 'How many direct links are needed for a Fully Connected network of 6 nodes?', opts: ['6', '12', '15', '30'], ans: 2, exp: 'Formula: n(n-1)/2 = 6 x 5 / 2 = 15 links!' },
+      { q: 'How many wires are inside an RJ-45 Ethernet connector vs RJ-11 telephone plug?', opts: ['4 vs 8', '8 vs 4', '15 vs 8', '6 vs 4'], ans: 1, exp: 'RJ-45 (Ethernet LAN) has 8 wires; RJ-11 (phone) has 4 wires.' },
+      { q: 'A MAC address is:', opts: ['32-bit logical address', '48-bit (6-byte) physical address', '128-bit ISP address', '16-bit port number'], ans: 1, exp: 'MAC = 48 bits (6 bytes in hex): 3 bytes IEEE manufacturer-id + 3 bytes card-no.' },
+      { q: 'Which device broadcasts incoming traffic to ALL ports and shares bandwidth?', opts: ['Switch', 'Router', 'Hub', 'Bridge'], ans: 2, exp: 'Hub = dumb multiport repeater (broadcasts & shares bandwidth). Switch = smart (unicast via MAC).' },
+      { q: 'Which device connects two COMPLETELY DISSIMILAR networks using different protocols?', opts: ['Repeater', 'Hub', 'Bridge', 'Gateway'], ans: 3, exp: 'Bridge = same protocol; Router = IP routing; Gateway = dissimilar networks/architectures.' },
+      { q: 'By the 80:20 rule, where must the Server be placed in a campus case study?', opts: ['Smallest building', 'Geographic center', 'Building with MAX computers', 'Near main gate'], ans: 2, exp: 'Max computers = 80% traffic stays local inside that building, reducing backbone load.' },
+      { q: 'Which email protocol is used ONLY for SENDING emails?', opts: ['POP3', 'IMAP', 'SMTP', 'HTTP'], ans: 2, exp: 'SMTP (Simple Mail Transfer Protocol) only sends; POP3 & IMAP retrieve emails.' },
+      { q: 'Which dial-up protocol replaced SLIP by adding LCP, NCP, and IPCP?', opts: ['FTP', 'PPP', 'Telnet', 'VoIP'], ans: 1, exp: 'PPP (Point-to-Point Protocol) provides link setup (LCP), multiplexing (NCP), and IP transport (IPCP).' },
+      { q: 'Which cellular technology uses TDMA time slots and a SIM card?', opts: ['CDMA', 'GSM', 'WLL', 'WiMax'], ans: 1, exp: 'GSM uses narrowband TDMA (8 calls/freq) + SIM. CDMA uses spread-spectrum codes.' },
+      { q: 'Which wireless technology has a range of up to 50 km (802.16) via a base station tower?', opts: ['Bluetooth', 'Wi-Fi', 'WiMax', 'Infrared'], ans: 2, exp: 'Wi-Fi reaches ~30-100m; WiMax (802.16) reaches up to 50 km for fixed broadband.' },
+      { q: 'Which protocol is used for remote character-based login to another computer?', opts: ['FTP', 'Telnet', 'SMTP', 'IRC'], ans: 1, exp: 'Telnet lets you log in remotely to a terminal on another system (default terminal vt100).' },
+      { q: 'Which markup language lets you create your OWN custom tags to transport structured data?', opts: ['HTML', 'XML', 'HTTP', 'CSS'], ans: 1, exp: 'XML (eXtensible Markup Language) is a meta-language with custom tags; HTML uses fixed display tags.' },
+      { q: 'Which scripting language runs on the SERVER (despite Sumita Arora p.445 typo)?', opts: ['JavaScript', 'VBScript', 'PHP', 'CSS'], ans: 2, exp: 'PHP (Hypertext Preprocessor), ASP, JSP, and Perl execute on the SERVER!' },
+      { q: 'Which malware spreads automatically across a network WITHOUT needing a host file or user click?', opts: ['Virus', 'Worm', 'Trojan Horse', 'Cookie'], ans: 1, exp: 'Worms self-replicate standalone across networks. Viruses need a host file + user action.' },
+      { q: 'What are browser Cookies?', opts: ['Harmless text files storing state/preferences', 'Network worms', 'Hardware firewalls', 'Encrypted MAC addresses'], ans: 0, exp: 'Cookies are NOT viruses/programs; they are small text files remembering sessions/preferences.' }
+    ];
+
+    const FULL_FORMS = [
+      ['ARPANET', 'Advanced Research Projects Agency NETwork', 'Evolution'],
+      ['NSFnet', 'National Science Foundation Network', 'Evolution'],
+      ['NIC / NIU / TAP', 'Network Interface Card / Unit / Terminal Access Point', 'Devices'],
+      ['MAC', 'Media Access Control', 'Devices'],
+      ['RJ-45', 'Registered Jack-45 (8-wire Ethernet)', 'Devices'],
+      ['BNC / AUI', 'Bayone-Neill-Concelman / Attachment Unit Interface', 'Devices'],
+      ['MODEM', 'Modulator - Demodulator', 'Devices'],
+      ['PAN / LAN / MAN / WAN', 'Personal / Local / Metropolitan / Wide Area Network', 'Basics'],
+      ['UTP / STP', 'Unshielded / Shielded Twisted Pair', 'Media'],
+      ['EMI', 'Electromagnetic Interference', 'Media'],
+      ['HTTP / HTTPS', 'HyperText Transfer Protocol (Secure)', 'Protocols'],
+      ['FTP', 'File Transfer Protocol', 'Protocols'],
+      ['TCP / IP', 'Transmission Control Protocol / Internet Protocol', 'Protocols'],
+      ['SLIP / PPP', 'Serial Line Internet Protocol / Point-to-Point Protocol', 'Protocols'],
+      ['LCP / NCP / IPCP', 'Link / Network / IP Control Protocol', 'Protocols'],
+      ['SMTP / POP3 / IMAP', 'Simple Mail Transfer / Post Office v3 / Internet Message Access Protocol', 'Protocols'],
+      ['VoIP / SIP / IRC', 'Voice over IP / Session Initiation Protocol / Internet Relay Chat', 'Protocols'],
+      ['GSM / TDMA / SIM', 'Global System for Mobile / Time Division Multiple Access / Subscriber Identity Module', 'Mobile'],
+      ['CDMA / WLL / GPRS', 'Code-Division Multiple Access / Wireless in Local Loop / General Packet Radio Service', 'Mobile'],
+      ['SMS / SMSC / HLR', 'Short Message Service / Service Center / Home Location Register', 'Mobile'],
+      ['Wi-Fi / WiMax', 'Wireless Fidelity / Worldwide Interoperability for Microwave Access', 'Mobile'],
+      ['WWW / URL / DNS', 'World Wide Web / Uniform Resource Locator / Domain Name System', 'Web'],
+      ['HTML / XML / DHTML', 'HyperText / eXtensible / Dynamic HyperText Markup Language', 'Web'],
+      ['VIRUS', 'Vital Information Resources Under Siege', 'Security']
+    ];
+
+    function renderQuizTab() {
+      const answered = Object.keys(state.quizAnswers).length;
+      const correct = QUIZ.reduce((c, q, i) => c + (state.quizAnswers[i] === q.ans ? 1 : 0), 0);
+      const ffCats = ['all', 'Evolution', 'Basics', 'Media', 'Devices', 'Protocols', 'Mobile', 'Web', 'Security'];
+      const ffRows = FULL_FORMS.filter(r => state.ffFilter === 'all' || r[2] === state.ffFilter);
+
+      return `
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 flex flex-wrap items-center justify-between gap-3 print-card">
+          <div>
+            <h2 class="text-base font-bold">25 CBSE Networking Traps Rapid Drill</h2>
+            <p class="text-xs text-[var(--muted-foreground)]">Click any option for instant feedback. Score 22+ here and MCQs + 1-markers tomorrow are locked in!</p>
+          </div>
+          <div class="flex items-center gap-3 text-xs">
+            <span class="px-3 py-1 rounded-lg border border-[var(--border)] bg-[var(--background)] font-bold">Score: ${correct} / ${QUIZ.length} (${answered} answered)</span>
+            <button onclick="state.quizAnswers={}; render();" class="px-2.5 py-1 rounded border border-[var(--border)] bg-[var(--background)] cursor-pointer no-print">Reset</button>
+          </div>
+        </section>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+          ${QUIZ.map((item, qi) => {
+            const chosen = state.quizAnswers[qi];
+            const done = chosen !== undefined;
+            return `
+              <article class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-3.5 space-y-2 text-xs print-card">
+                <div class="font-bold leading-snug">${qi + 1}. ${item.q}</div>
+                <div class="space-y-1">
+                  ${item.opts.map((opt, oi) => {
+                    let cls = 'border-[var(--border)] bg-[var(--background)] hover:opacity-80';
+                    if (done) {
+                      if (oi === item.ans) cls = 'border-[var(--success)] bg-[var(--background)] font-bold text-[var(--success)]';
+                      else if (oi === chosen) cls = 'border-[var(--error)] bg-[var(--background)] text-[var(--error)] line-through';
+                      else cls = 'border-[var(--border)] bg-[var(--background)] opacity-55';
+                    }
+                    return `<button onclick="state.quizAnswers[${qi}]=${oi}; render();" class="w-full text-left px-2.5 py-1.5 rounded border cursor-pointer ${cls}">${String.fromCharCode(97 + oi)}) ${opt}</button>`;
+                  }).join('')}
+                </div>
+                ${done ? `
+                  <div class="p-2 rounded border ${chosen === item.ans ? 'border-[var(--success)]' : 'border-[var(--error)]'} bg-[var(--background)]">
+                    <b class="${chosen === item.ans ? 'text-[var(--success)]' : 'text-[var(--error)]'}">${chosen === item.ans ? 'Correct!' : 'Trap caught you!'}</b> ${item.exp}
+                  </div>
+                ` : ''}
+              </article>
+            `;
+          }).join('')}
+        </div>
+
+        <section class="bg-[var(--card)] border border-[var(--border)] rounded-xl p-4 space-y-3 print-card">
+          <div class="flex flex-wrap items-center justify-between gap-2">
+            <div>
+              <h2 class="text-base font-bold">Every CBSE Full Form &amp; Acronym (24 Must-Knows)</h2>
+              <p class="text-xs text-[var(--muted-foreground)]">1–2 marks are almost guaranteed on expanding networking acronyms.</p>
+            </div>
+            <div class="flex flex-wrap gap-1.5 no-print">
+              ${ffCats.map(c => pillBtn(state.ffFilter === c, c === 'all' ? 'All (24)' : c, `state.ffFilter='${c}'; render();`)).join('')}
+            </div>
+          </div>
+          ${htmlTable(['Acronym', 'Exact Full Form', 'Topic'], ffRows.map(([a, f, t]) => [`<span class="mono font-bold text-[var(--primary)]">${a}</span>`, f, t]))}
+        </section>
+      `;
+    }
+
+    // =========================================================================
+    // MASTER RENDERER
+    // =========================================================================
+    function render() {
+      const nav = document.getElementById('navTabs');
+      nav.innerHTML = TABS.map(t => `
+        <button onclick="activeTab='${t.id}'; render();" class="px-3.5 py-2 rounded-lg border text-xs font-semibold cursor-pointer transition ${
+          activeTab === t.id
+            ? 'bg-[var(--primary)] text-[var(--primary-foreground)] border-[var(--primary)]'
+            : 'bg-[var(--card)] text-[var(--muted-foreground)] border-[var(--border)] hover:text-[var(--foreground)]'
+        }">${t.label}</button>
+      `).join('');
+
+      const main = document.getElementById('tabContent');
+      if (activeTab === 'core') main.innerHTML = renderCoreTab();
+      else if (activeTab === 'topo') main.innerHTML = renderTopoTab();
+      else if (activeTab === 'casestudy') main.innerHTML = renderCaseStudyTab();
+      else if (activeTab === 'protocols') main.innerHTML = renderProtocolsTab();
+      else if (activeTab === 'hard') main.innerHTML = renderHardTab();
+      else if (activeTab === 'quiz') main.innerHTML = renderQuizTab();
+
+      const pkt = document.getElementById('printPacket');
+      if (pkt && !pkt.dataset.ready) {
+        pkt.dataset.ready = '1';
+        const savedFilter = state.hardFilter;
+        const savedRev = { ...state.hardRevealed };
+        try {
+          state.hardFilter = 'all';
+          HARD_QS.forEach(q => { state.hardRevealed[q.id] = true; });
+          pkt.innerHTML = renderCoreTab() + renderTopoTab() + renderCaseStudyTab() + renderProtocolsTab() + renderHardTab();
+        } finally {
+          state.hardFilter = savedFilter;
+          state.hardRevealed = savedRev;
+        }
+      }
+    }
+
+    render();
+  </script>
+</body>
+</html>
