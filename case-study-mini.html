@@ -75,9 +75,9 @@
       { a: 'Greycell', b: 'Wizard',   d: 30  },
       { a: 'Wizard',   b: 'Master',   d: 35  },
       { a: 'Greycell', b: 'Robo',     d: 45  },
-      { a: 'Wizard',   b: 'Robo',     d: 30  },
+      { a: 'Wizard',   b: 'Robo',     d: 30, t: 0.28 },
       { a: 'Robo',     b: 'Master',   d: 40  },
-      { a: 'Greycell', b: 'Master',   d: 65  },
+      { a: 'Greycell', b: 'Master',   d: 65, t: 0.72 },
       { a: 'Pro',      b: 'Robo',     d: 120 }
     ];
 
@@ -124,7 +124,8 @@
         ${ALL_EDGES.map(e => {
           const n1 = NODES[e.a], n2 = NODES[e.b];
           const on = cfg.edges.some(p => edgeMatches(e, p));
-          const mx = (n1.x + n2.x) / 2, my = (n1.y + n2.y) / 2;
+          const t = e.t ?? 0.5;
+          const mx = n1.x + (n2.x - n1.x) * t, my = n1.y + (n2.y - n1.y) * t;
           return `
             <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}"
               stroke="${on ? 'var(--primary)' : 'var(--border)'}"

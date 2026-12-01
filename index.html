@@ -401,14 +401,14 @@
         when: 'Almost ALWAYS the best answer in CBSE case studies for connecting campus blocks or PCs inside a lab!',
         svg: `
           <svg viewBox="0 0 360 190" class="w-full h-auto">
-            <rect x="135" y="74" width="90" height="40" rx="8" fill="var(--accent)" stroke="var(--primary)" stroke-width="2.5"/>
-            <text x="180" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Switch/Hub</text>
-            <text x="180" y="106" text-anchor="middle" font-size="9" fill="var(--primary)">Central Node</text>
             ${[[60,35,'PC1'],[300,35,'PC2'],[60,155,'PC3'],[300,155,'PC4'],[180,22,'Server']].map(([x,y,l]) => `
               <line x1="180" y1="94" x2="${x}" y2="${y}" stroke="var(--primary)" stroke-width="2"/>
               <rect x="${x-26}" y="${y-14}" width="52" height="28" rx="6" fill="var(--card)" stroke="var(--border)" stroke-width="1.5"/>
               <text x="${x}" y="${y+4}" text-anchor="middle" font-size="10" font-weight="700" fill="var(--foreground)">${l}</text>
             `).join('')}
+            <rect x="135" y="74" width="90" height="40" rx="8" fill="var(--accent)" stroke="var(--primary)" stroke-width="2.5"/>
+            <text x="180" y="92" text-anchor="middle" font-size="11" font-weight="700" fill="var(--foreground)">Switch/Hub</text>
+            <text x="180" y="106" text-anchor="middle" font-size="9" fill="var(--primary)">Central Node</text>
           </svg>
         `
       },
@@ -656,9 +656,9 @@
           { a: 'Greycell', b: 'Wizard', d: 30 },
           { a: 'Wizard', b: 'Master', d: 35 },
           { a: 'Greycell', b: 'Robo', d: 45 },
-          { a: 'Wizard', b: 'Robo', d: 30 },
+          { a: 'Wizard', b: 'Robo', d: 30, t: 0.28 },
           { a: 'Robo', b: 'Master', d: 40 },
-          { a: 'Greycell', b: 'Master', d: 65 },
+          { a: 'Greycell', b: 'Master', d: 65, t: 0.72 },
           { a: 'Pro', b: 'Robo', d: 120 }
         ],
         starEdges: [['Pro','Greycell'],['Greycell','Wizard'],['Greycell','Robo'],['Greycell','Master']],
@@ -794,7 +794,8 @@
                   const n1 = cs.nodes[e.a], n2 = cs.nodes[e.b];
                   const on = activePairs.some(p => edgeHit(e, p));
                   const needsRep = on && e.d > 100;
-                  const mx = (n1.x + n2.x) / 2, my = (n1.y + n2.y) / 2;
+                  const t = e.t ?? 0.5;
+                  const mx = n1.x + (n2.x - n1.x) * t, my = n1.y + (n2.y - n1.y) * t;
                   return `
                     <line x1="${n1.x}" y1="${n1.y}" x2="${n2.x}" y2="${n2.y}"
                       stroke="${needsRep ? 'var(--warning)' : on ? 'var(--primary)' : 'var(--border)'}"
@@ -881,6 +882,7 @@
             </div>
             <div class="flex flex-wrap gap-1.5 no-print">
               ${pillBtn(state.protoFilter === 'all',   'All (13)',   "state.protoFilter='all'; render();")}
+              ${pillBtn(state.protoFilter === 'core',  'Core (1)',   "state.protoFilter='core'; render();")}
               ${pillBtn(state.protoFilter === 'email', 'Email (3)',  "state.protoFilter='email'; render();")}
               ${pillBtn(state.protoFilter === 'web',   'Web (2)',    "state.protoFilter='web'; render();")}
               ${pillBtn(state.protoFilter === 'file',  'File/Remote (2)', "state.protoFilter='file'; render();")}
